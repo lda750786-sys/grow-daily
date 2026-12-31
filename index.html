@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>慢慢长大 · 个人成长系统</title>
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://api.github.com; img-src data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="theme-color" content="#f6f7f2"><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box} :root{--text:#183c35;--mut:#697b75;--line:#e3e9e3;--g:#176651;--lt:#e6f1e9;--bg:#f6f7f3;--o:#e99759}
+@media(max-width:560px){.man{transform:scaleX(1.22)}}body{margin:0;color:var(--text);background:var(--bg);font:15px/1.65 "Segoe UI","PingFang SC","Microsoft YaHei UI","Microsoft YaHei",sans-serif}button,input,textarea,select{font:inherit;color:inherit}button{border:none;background:none;cursor:pointer;padding:0;transition:.18s}details summary{cursor:pointer}.library .btn{font-size:13px}button:disabled{cursor:default;opacity:.4}button:hover:not(:disabled){color:#238268}button:focus-visible,a:focus-visible{outline:3px solid #e9a865;outline-offset:3px}input,textarea,select{min-width:0;width:100%;border:1px solid #d9e2db;background:#fbfcfa;border-radius:12px;padding:11px 14px;outline-color:var(--g)}textarea{resize:vertical;display:block}input[type=number]{width:88px}a{color:var(--g)}h1,h2,h3,p{margin:0}h2{font-size:21px;letter-spacing:.02em}h3{font-size:17px}small,.sub{font-size:13px;color:var(--mut)}svg.ic{width:1.3em;height:1.3em;display:block;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.row,.spread,.btn,.icon,.brand,nav,nav button{display:flex;align-items:center;gap:10px}.spread{justify-content:space-between}.wrap{flex-wrap:wrap}.grow{flex:1;min-width:0}.inner,main{width:min(1140px,92%);margin:auto}
+header{background:#fff;border-bottom:1px solid var(--line)}.inner{height:76px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center}.brand{font-size:21px;font-weight:750;letter-spacing:1px;justify-self:start}.brand svg{width:40px}.me{justify-self:end;gap:17px}.me .icon{color:#4e665f}.avatar{width:34px;height:34px;display:grid;place-items:center;font-weight:600;background:#d5e7d9;border:1px solid #c4dbcc;border-radius:50%;color:#245742}.who{font-size:14px;border-left:1px solid var(--line);padding-left:20px}
+nav{gap:12px;height:100%}nav button{padding:0 18px;height:100%;position:relative;font-weight:550;color:var(--mut);gap:8px}nav .on{color:var(--g);font-weight:700}nav .on:after{content:"";position:absolute;bottom:-1px;left:14px;right:14px;height:3px;background:var(--g);border-radius:8px}
+main{margin:28px auto 40px}.hero{overflow:hidden;isolation:isolate;border-radius:24px;position:relative;background:#e7eee1;padding:34px 4%;min-height:265px;display:flex;align-items:center}.scene,.veil{position:absolute;inset:0;z-index:-2;width:100%;height:100%}.veil{z-index:-1;background:linear-gradient(90deg,#f0f2df 0%,#f2f3dfa6 32%,transparent 58%)}.hero h1{font-size:clamp(32px,3.15vw,44px);letter-spacing:.025em;font-weight:750;line-height:1.4;margin:15px 0 7px}.hero p{color:#455f51;margin-bottom:22px;letter-spacing:.04em}.day{font-size:13px;font-weight:600;color:#416354;letter-spacing:.05em}.day b{color:#23634f;font-size:12px;letter-spacing:.12em;border-radius:7px;padding:3px 9px;background:#d7e6d5}.btn,.icon{display:inline-flex;justify-content:center;flex-shrink:0}.btn{padding:10px 18px;border-radius:11px;font-size:14px;font-weight:600;gap:8px;background:var(--lt);color:var(--g)}.primary,.primary:hover:not(:disabled){background:var(--g);color:white}.primary:hover:not(:disabled){background:#104f3e;transform:translateY(-1px)}.hero .btn{padding:11px 20px;gap:18px}.icon{width:33px;height:33px;border-radius:10px;color:var(--mut)}.icon:hover:not(:disabled){background:#edf3ef}.text{display:inline-flex;align-items:center;gap:5px;color:var(--g);font-size:14px;font-weight:600}
+.layout{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(320px,1fr);align-items:start;gap:22px;margin-top:22px}.stack{display:grid;gap:20px;min-width:0}.card{border:1px solid var(--line);border-radius:21px;background:white;padding:24px 26px;min-width:0;box-shadow:0 3px 6px #2b423304}.switch{display:flex;background:#f1f4f0;border-radius:11px;padding:4px;gap:3px}.switch button,.pill{font-size:13px;border-radius:8px;color:var(--mut);padding:6px 13px;white-space:nowrap}.switch .on{background:white;box-shadow:0 1px 4px #0001;color:var(--g);font-weight:650}.track{border-radius:8px;height:6px;background:#edf1ec;margin:13px 0 5px;overflow:hidden}.track div{height:100%;background:#519575;border-radius:8px;transition:width .3s}.info{margin-top:12px}.mono{font-variant-numeric:tabular-nums}.task{display:flex;align-items:center;gap:14px;padding:20px 0;border-bottom:1px solid #ecf0ec}.task .content{text-align:left;flex:1;min-width:0;overflow-wrap:anywhere}.task h3{font-size:16px;line-height:1.55;margin:4px 0 2px}.tag{font-size:12px;font-weight:550;letter-spacing:.03em}.tile{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:var(--t);color:var(--c);flex:none;font-size:19px}.check{display:grid;place-items:center;width:25px;height:25px;border:1.7px solid #c8d4cd;border-radius:50%;flex:none;color:transparent}.check:hover:not(:disabled){color:#7da38e;border-color:#6d9c87}.checked .check,.checked .check:hover{background:var(--g);border-color:var(--g);color:#fff}.checked .content h3{text-decoration:line-through;color:var(--mut)}.task .icon{width:22px;color:#90a59e}.under{margin-top:18px}.stats{margin:13px 0 16px}.stats b{font-size:32px;line-height:1.2;letter-spacing:-1px;margin-right:6px}.stats .sub{font-size:14px}.week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.week button{display:grid;gap:9px;justify-items:center;color:var(--mut);font-size:12px}.week span{display:grid;place-items:center;font:600 13px/1 "Segoe UI",sans-serif;background:#f3f5f1;border-radius:50%;height:34px;width:34px;color:#697a70}.week .now span,.cal .now{outline:1.7px solid var(--g);outline-offset:2px;color:var(--g)}.week .yes span,.cal .yes{background:#27735b;color:white}.footline{margin-top:20px;padding-top:15px;border-top:1px solid #edf0eb}.focus{position:relative;overflow:hidden;background:#e6f0e9;border-color:#dce8de}.focus>svg{position:absolute;right:-23px;bottom:-10px;width:125px;pointer-events:none}.focus h2{margin:11px 0 4px;position:relative}.focus p{position:relative}.focus p{font-size:14px;color:#496658;width:78%;margin-bottom:18px}.eyebrow{letter-spacing:.1em;font-size:12px;font-weight:700;color:#487662}.note textarea{margin-top:14px;font-size:14px}.pagehead{margin:34px 0 22px}.pagehead h1{font-size:30px;margin-bottom:5px}.filters{margin-bottom:20px}.pill{border:1px solid var(--line);background:white;border-radius:30px;padding:7px 16px;font-size:14px}.pill.on{background:var(--g);color:white}.pill.on:hover{color:white}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.library{display:flex;flex-direction:column;gap:12px}.library p,.desc{color:#50665d;font-size:14px;line-height:1.85}.library p{flex:1}.library h3,.desc,.journal{overflow-wrap:anywhere}.library .spread:last-child{margin-top:6px}.cal{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;gap:7px;margin:22px 0}.cal button{border-radius:10px;padding:11px 0;background:#f4f6f2;position:relative}.cal .yes:hover,.week .yes:hover span{background:#385c4f;color:white}.cal .dot:after{content:"";width:5px;height:5px;position:absolute;bottom:4px;left:calc(50% - 2px);border-radius:50%;background:var(--o)}.journal{white-space:pre-wrap;line-height:1.9;margin-top:14px;background:#f5f7f3;padding:14px;border-radius:12px}.journal:empty{display:none}
+dialog{margin:auto;color:inherit;border:none;border-radius:22px;padding:0;width:min(482px,92vw);max-height:90dvh;overflow:auto;box-shadow:0 22px 80px #102a2533}dialog::backdrop{background:#18322c68;backdrop-filter:blur(3px)}.modal{padding:25px}.modal h2{font-size:20px}.modal .desc{margin:15px 0}.steps{padding:0;counter-reset:steps;margin:20px 0}.steps li{list-style:none;display:flex;gap:12px;align-items:flex-start;margin:14px 0;line-height:1.75;overflow-wrap:anywhere}.steps li:before{counter-increment:steps;content:counter(steps);border-radius:9px;background:var(--lt);color:var(--g);font-weight:600;font-size:13px;text-align:center;line-height:26px;flex:0 0 26px}.tip{background:#fbf4e8;padding:14px 16px;font-size:14px;border-radius:12px;color:#815a34;margin:16px 0;overflow-wrap:anywhere}.wide{width:100%}.field{display:block;margin:12px 0;font-size:14px;font-weight:600}.field input,.field textarea,.field select{margin-top:5px;font-weight:400}.item{padding:12px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.item:last-child{border:none}.item .tile{width:38px;height:38px;font-size:16px;border-radius:12px}.item .text{flex:none}.muted{color:var(--mut)}.msg{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);max-width:94vw;width:max-content;background:#173f34;color:white;font-size:14px;padding:12px 21px;border-radius:14px;box-shadow:0 4px 20px #0002;z-index:5;pointer-events:none}.msg:empty,#alert:empty{display:none}#alert{padding:10px;background:#fff2d8;text-align:center}.bottom{font-size:12px;color:#73837b;text-align:center;margin:26px 0}.bottom button{text-decoration:underline}.danger{color:#a55535}.badge{background:#f2f5f0;color:var(--mut);font-size:12px;padding:4px 9px;border-radius:7px}
+@media(max-width:940px){.card{padding:20px}.layout{gap:15px;grid-template-columns:minmax(0,1fr) 306px}.week span{width:30px;height:30px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.task{gap:10px}.task .tile{width:40px;height:40px}.who span:last-child{display:none}nav{gap:0}.veil{background:linear-gradient(90deg,#f0f2df 1%,#f2f3dfc9 37%,transparent 66%)}}
+@media(max-width:760px){.inner{grid-template-columns:1fr auto;height:auto;padding-top:12px}.brand{font-size:19px}.brand svg{width:35px}.me{grid-column:2;grid-row:1;gap:10px}.who{padding-left:12px}nav{grid-column:1/3;align-items:stretch;margin-top:6px;height:48px}nav button{flex:1;justify-content:center;padding:0;font-size:14px;gap:6px}.layout{grid-template-columns:1fr;margin-top:16px}.stack{gap:15px}main{margin-top:16px}.hero{padding:23px 6%;min-height:230px;border-radius:19px}.hero h1{font-size:28px;margin:12px 0 5px}.hero p{font-size:13px;max-width:240px;letter-spacing:0;margin-bottom:17px}.hero .btn{padding:9px 14px;font-size:13px;gap:10px}.week span{width:34px;height:34px}.day{font-size:12px;gap:6px}.note{order:2}.pagehead{margin:20px 0}.pagehead h1{font-size:25px}.pagehead .btn{padding:9px 12px}.filters{gap:6px}.pill{font-size:13px;padding:6px 12px}.layout.home .left{display:contents}.home .right{display:contents}.focus{order:3}.grid{gap:12px}.scene{width:122%;left:-14%}.veil{background:linear-gradient(90deg,#f1f2e1 0%,#f3f3decc 33%,transparent 68%)}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.card{padding:17px;border-radius:18px}.task{gap:10px;padding:16px 0}.task h3{font-size:15px}.task .icon{width:15px}.task small{font-size:12px}.task .tile{border-radius:12px;width:37px;height:39px;font-size:16px}.check{width:23px;height:23px}.switch button{font-size:12px;padding:5px 10px}h2{font-size:18px}.hero h1{font-size:clamp(21px,6.35vw,29px)}.hero p{max-width:54%;line-height:1.8}.hero{min-height:222px;padding:21px 5%}.hero .scene{width:165%;left:-53%}.veil{background:linear-gradient(90deg,#f1f2e5 0%,#f3f3decc 33%,transparent 73%)}.day{font-size:11px}.day b{font-size:10px}.sub{font-size:12px}.modal{padding:20px}.cal{gap:5px}.under .text,.under .sub{font-size:13px}.week span{width:30px;height:30px}.hero .btn{font-size:12px}.grid .card{gap:9px}}
+@media(max-width:370px){.task .tile{display:none}.card{padding:14px}.week span{width:27px;height:27px}.switch button{padding:4px 7px}.tag{font-size:11px}.hero p{max-width:59%}}
+.stand{background:var(--lt);padding:16px 18px;border-radius:16px;margin-top:16px;color:var(--g)}
+.stand strong{font:600 36px/1.2 ui-monospace,monospace;letter-spacing:1px}
+.stand .sub{margin-top:10px}.moods{gap:7px}.moods .pill{padding:7px 12px}
+#picks{padding:14px 0 5px;margin-top:14px;border-top:1px solid var(--line)}
+#picks .on,.moodlog{background:#edf3df;color:#43602d}#picks .on{border-color:#78975b}
+.field small{float:right;font-weight:400}
+#cloud{font-weight:600;font-size:14px;background:var(--lt);color:var(--g);border-radius:22px;padding:8px 13px;gap:6px;white-space:nowrap}#cloud.warn{background:#fff0da;color:#924713}.inner{gap:4px}body{font-size:16px}input,textarea,select{font-size:16px}.modal .field input{font-size:16px}@media(max-width:540px){#cloud{font-size:13px;padding:7px 10px}.me{gap:5px}.brand{font-size:18px}.inner{grid-template-columns:1fr auto}.modal{padding:17px}}@media(max-width:350px){#cloud svg{display:none}.brand svg{width:26px}#cloud{padding:6px}}
+</style></head><body>
+<header><div class="inner"><button class="brand" onclick="go(0)"><svg viewBox="0 0 42 40" aria-hidden="true"><circle cx="30" cy="9" r="5.5" fill="#efa15a"/><path d="M1 31 15 7q2-3 4 0l8 14-6 3-4-8-9 15Z" fill="#1a6650"/><path d="M11 33Q20 17 34 16l7 15q-18-6-30 2" fill="#6a9e74"/><path d="M6 36q16-12 35-3Q19 31 6 36" fill="#1a6650"/></svg>慢慢长大</button><nav id="nav"></nav><div class="me row"><button class="icon" id="settings" aria-label="设置与备份" onclick="settings()"></button><button id="cloud" onclick="cloudPanel()" aria-label="设备同步" class="row"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 19a5 5 0 0 1-1-9.9A7 7 0 0 1 18.7 9a5 5 0 0 1-.7 10H6Z"/><path d="M9 13l2 2 4-4"/></svg><span id="cloudText" aria-live="polite">本机记录</span></button></div></div></header><div id="alert" role="alert"></div><main id="main"></main><dialog id="box" aria-labelledby="heading"></dialog><div id="msg" class="msg" role="status"></div><input id="upload" type="file" accept=".json,application/json" hidden>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const paths={home:'M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-8H9v8H4a1 1 0 0 1-1-1z',books:'M3 4h4v16H3zM10 4h3v16h-3zM15 5l4-1 3 15-4 1z',chart:'M3 3v18h18M7 15v-4m5 4V6m5 9v-5',settings:'M4 6h9m4 0h3M4 12h3m4 0h9M4 18h9m4 0h3M17 6a2 2 0 1 0-4 0 2 2 0 1 0 4 0M11 12a2 2 0 1 0-4 0 2 2 0 1 0 4 0M17 18a2 2 0 1 0-4 0 2 2 0 1 0 4 0',arrow:'M4 12h16m-6-6 6 6-6 6',next:'m9 5 7 7-7 7',prev:'m15 5-7 7 7 7',x:'m6 6 12 12M6 18 18 6',check:'m5 12 4 4L19 6',add:'M4 12h16M12 4v16',pen:'M4 16 16 4q1-1 2 0l2 2q1 1 0 2L8 20l-5 1zM14 6l4 4',scissors:'M9 6a3 3 0 1 1-6 0 3 3 0 1 1 6 0M9 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0M8 8l12 12M8 16 20 4',body:'M14.5 4.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0M3 8l6.5 2v4L7 22m14-14-6.5 2v4l2.5 8m-7 0 2-6 2 6',moon:'M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12ZM17 3v6m-3-3h6',shirt:'M8 3 2 6l2 6 3-1v10h10V11l3 1 2-6-6-3a4 4 0 0 1-8 0Z',drop:'M12 2C9 7 4 11 4 15a8 8 0 0 0 16 0c0-4-5-8-8-13ZM8 15q0 3 3 3',bowl:'M2 12h20q-1 8-10 8T2 12ZM8 20v1h8v-1M6 8Q4 6 7 4m5 4q-2-3 1-6m4 6q-1-2 1-4',talk:'M4 17a9 9 0 1 1 4 3l-5 1ZM7 10h10m-10 4h6',leaf:'M4 21q1-6 10-11M6 16C0 8 10 4 21 3q0 19-15 13Z',calendar:'M3 6q0-2 2-2h14q2 0 2 2v13q0 2-2 2H5q-2 0-2-2ZM3 10h18M8 2v4m8-4v4'};
+function ic(k){return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[k]+'"/></svg>'}
+function ib(k,fn,title,dis=false){return '<button class="icon" title="'+title+'" aria-label="'+title+'" onclick="'+fn+'" '+(dis?'disabled':'')+'>'+ic(k)+'</button>'}
+
+function scene(){
+let seed=173,rand=()=>((seed=seed*16807%2147483647)/2147483647);
+function range(p,c,n,trees=0){
+let d='M0 310',wood='';
+for(let i=1;i<p.length;i++){
+let [a,b]=p[i-1],[x,y]=p[i];
+for(let j=a;j<x;j+=3){
+let z=b+(y-b)*(j-a)/(x-a)+n*(rand()-.5+Math.sin(j*.29)*.27+Math.cos(j*.12)*.5);
+d+='L'+j+' '+z.toFixed(1);
+if(trees&&rand()>.31)wood+='<use href="#fir" transform="translate('+j+' '+(z+4).toFixed(1)+') scale('+(rand()*trees+.14).toFixed(2)+')" />';
+}}
+return '<g fill="'+c+'"><path d="'+d+'L1150 310Z"/>'+wood+'</g>'}
+return `<svg class="scene" viewBox="0 0 1140 282" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x2="0.15" y2="1"><stop stop-color="#a6d6cd"/><stop offset=".56" stop-color="#fff0cb"/><stop offset="1" stop-color="#ffdfae"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#fff8cd" stop-opacity=".98"/><stop offset="1" stop-color="#fff1cc" stop-opacity="0"/></radialGradient>
+<linearGradient id="river" x2="0.1" y2="1"><stop stop-color="#ffefc4"/><stop offset="1" stop-color="#91caba"/></linearGradient>
+<filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".56" numOctaves="3" stitchTiles="stitch"/></filter>
+<g id="fir"><path d="M0-49-4-35-2-36-7-28-4-29-8-20-5-21-10-13-6-14-12-5-2-7-1 1H1L2-7 11-4 6-14 10-13 5-22 8-21 3-30 6-29 2-38 4-36Z"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0h1140v282H0z"/><ellipse cx="705" cy="116" rx="310" ry="210" fill="url(#glow)"/><circle cx="712" cy="101" r="49" fill="#fffbe0"/>
+<g fill="#fffbe8" opacity=".62"><path d="M390 66q32-5 41-3 22-20 51-7 17-7 36 3l64 4zM810 76l61-5q24-13 42-6 17-6 33 1l75 6zM579 105l57-4 47 2 70 4zM915 26l67-5 46 3 27 4z"/></g>
+${range([[0,143],[380,89],[490,115],[558,92],[619,119],[643,111],[695,132],[743,118],[769,122],[834,81],[863,103],[889,92],[970,136],[1084,69],[1140,61]],'#b5d0bf',4)}
+<path fill="#e5e6c9" d="M740 145 835 80 823 98 810 101 797 119 771 131 758 153ZM864 108l25-17-12 17-20 13ZM510 119l48-27-15 16-10 1z"/>
+${range([[0,77],[320,95],[444,115],[501,110],[571,147],[646,134],[686,149],[733,155],[809,128],[867,114],[926,132],[999,86],[1044,95],[1111,61],[1140,70]],'#8eb8a9',4)}
+${range([[0,132],[432,111],[498,137],[532,131],[613,162],[678,175],[754,180],[826,146],[876,142],[913,124],[966,123],[1034,95],[1073,100],[1140,66]],'#699e91',3,.11)}
+<path fill="url(#river)" d="M345 176H982V282H345Z"/>
+<path d="M570 178h310m-236 5h90m-42 4h64m-77 5h36m-63 6h90m-85 11h44" stroke="#fff9d9" stroke-width="2" opacity=".76"/>
+${range([[0,65],[307,93],[407,123],[480,140],[518,163],[563,171],[602,191],[650,202],[689,210],[580,227],[755,248],[805,233],[896,192],[938,169],[1017,142],[1140,110]],'#477f71',3,.31)}
+${range([[0,137],[306,98],[400,148],[484,179],[576,228],[620,244],[763,275],[811,246],[900,222],[998,177],[1060,168],[1140,112]],'#2c6057',4,.64)}
+<g fill="#1c4a42"><use href="#fir" transform="translate(1125 215) scale(4.25)"/><use href="#fir" transform="translate(1092 209) scale(2.8)"/><use href="#fir" transform="translate(1050 212) scale(1.77)"/><use href="#fir" transform="translate(1028 223) scale(1.25)"/></g>
+<path fill="#183f39" d="M580 287 675 270 724 269 794 253 831 234 846 212 884 207 912 203 941 210 1000 212 1067 196 1140 175V287Z"/>
+<path fill="#608369" d="M754 264 835 228 846 211 873 209 885 204 924 202 965 210 991 210 1059 196 990 218 905 216 851 221 828 242Z"/>
+<path fill="#d2b272" d="M835 228 846 211 883 206 913 202 955 209 904 207 863 213Z"/>
+<path fill="#345848" d="M807 277 862 224 893 218 868 241 844 248ZM900 249 925 219 956 222 942 228Z"/>
+<g fill="none" stroke="#30594e" stroke-width="1.8" stroke-linecap="round"><path d="M591 58q7-2 12 4 4-7 11-7M625 44q5-1 8 3 4-5 9-5M647 68q4-1 7 3 2-4 7-5M769 46q4 0 7 4 3-5 9-5"/></g>
+<g transform="translate(898 207)"><g class="man">
+<path fill="#192e30" d="M-13-51-10-27-15-4l-8 4q-3 4 4 4l12-2 5-22 4-12 7 15 4 15-1 4 14-1q1-4-7-5l-3-20-4-25Z"/>
+<path fill="#455451" d="m-11-48 7 12-5 20-3 8 2-20zM6-35 13-23l3 17-2-2Z"/>
+<path fill="#c6834c" d="M-12-106v14l12 2 1-16Z"/>
+<path fill="#d98d52" d="M-12-115q-10 3-6 15l-2 4 3 1 1 5 8-2 4-12Z"/>
+<path fill="#182f2c" d="M-16-103q-7-3-4-8l-3-1 6-4-1-3 7 1q11-6 16 3l3-1-2 5q4 3-3 12l-2 4-11-1-2-7-3 1Z"/>
+<path fill="#b95128" d="m-15-88-7 4-4 19 3 14 7-1 2-11 1 17 28-1 4-33-13-8Z"/>
+<path fill="#ef8838" d="M-15-90q-3-7 4-7L6-95 12-90 9-86l10 6-2 18-11 11-19 3-2-22-3 9 1 10-7 2-2-17 4-17z"/>
+<path fill="#ffc168" d="m-16-89 4-7 15 2-12 2 4 4-12 4-6 15 1-13ZM-13-71l1 15 3 5-5 1Z"/>
+<path fill="#ad4822" d="m-17-86 13-2 9 5-10-2-5 5-1-3Zm-6 25 5-6-2 5 2 6Z"/>
+<path fill="#203733" d="M-12-87q8 5 7 17l-1 12 5 1 2-18q-1-10-10-13ZM-22-52l-1 6 2 4 4-1 1-6Z"/>
+<path fill="#243b37" d="M-2-84q8-6 17-2l6 6 2 22q-3 7-19 5l-6-6-1-18Z"/>
+<path fill="#435648" d="M1-81q4-6 14-3l4 6-11 2-3 15-5 2Z"/>
+<path d="M7-69l12-1 1 11-13 1z" fill="#152e2e"/><path d="M7-76l10-2M8-67l9-1" stroke="#b2a26d" stroke-width="1.5"/>
+</g></g>
+${range([[0,249],[400,214],[548,262],[650,283],[800,295],[924,268],[1032,229],[1140,194]],'#163d37',7,.41)}
+<path fill="#143932" d="M1088 274q-2-44 11-79l-2 41q6-24 23-32l-15 35q23-27 35-27v70Z"/>
+<path filter="url(#paper)" opacity=".12" d="M0 0h1140v282H0z"/>
+</svg><div class="veil"></div>`}
+const plant='<svg viewBox="0 0 130 145" aria-hidden="true"><g fill="#bfd7c3"><path d="M77 145Q48 71 5 77q9 48 72 68M81 136Q65 82 43 56q43 4 38 80M82 143Q63 30 112 12q9 62-30 131M92 132q-9-56 53-80-1 70-53 80"/></g><path fill="none" stroke="#7ca58a" stroke-width="1.6" d="M80 145Q54 107 21 88M85 145q-5-69 20-111M78 145Q87 99 56 73M86 145q15-44 43-69"/></svg>';
+
+const cats=[
+['发型打理','scissors','#b56732','#fbeedc'],['体态习惯','body','#28755e','#e1f2e9'],['睡眠休息','moon','#6162a0','#eeedfb'],['穿搭比例','shirt','#396f8e','#e3eff6'],['面部清洁','drop','#288584','#dff4f1'],['饮食照顾','bowl','#aa6638','#faebdb'],['英语表达','talk','#5a6597','#e8edfc'],['情绪与关系','leaf','#607d42','#edf3df']];
+const base=[
+[0,'早晨洗漱后','整理露额短发',3,'用手指把刘海向侧后方分开。','用水略微打湿发根，用毛巾轻按到不滴水。','顺着发旋分出自然的侧分，用手指从发根向上、向侧后方梳。','有吹风机就用温风移动吹干，再用手掌轻压两侧。没有就让它自然干。','只看两点，额头露出来了吗？两侧会不会太鼓？先试一周再决定要不要剪。'],
+[1,'坐到书桌前','调整坐姿，让双脚踩稳',2,'双脚放稳，肩膀放松。','坐到椅背前，让背部有支撑。双脚如果悬空，可以垫一块稳固的脚踏。','把键盘拉近，手肘自然靠近身体。调整屏幕，让自己能舒服地看清字。','写完一小节就换个姿势。今天在论文旁边贴一张「换个姿势」的便签。','用舒服和方便活动来判断。无需一直挺胸、夹肩或收腹。'],
+[2,'晚上合电脑前','写下明天第一步，准时收工',2,'保存文档，合上电脑。','把光标停在明天要接着做的地方，保存文档。','在下方随手记里写一句具体动作，例如「打开文献表，补一条研究对象信息」。','把手机放到伸手够不到的地方。今天不再打开论文。','时间到了就停。遇上截止日期，也可以只留一句「我已经做到这里」。'],
+[3,'出门换衣时','试出适合自己的衣长',4,'把上衣前摆轻塞一点，照一次镜子。','穿上常穿的直筒裤和一件素色上衣，用平时的鞋搭配。','手机放在腰部高度，平视拍一张。只改变衣摆，再拍一张，比较放下和前塞。','看哪套更利落，坐下来是否还舒服。把喜欢的那种记在今天的随手记里。','可以从实际衣长入手。先用已有衣服试，同一个尺码在不同品牌里差别很大。'],
+[4,'晚间刷牙后','洗净脸，做好保湿',2,'用温水轻轻洗脸。','先洗手。用温水和自己用过且舒服的温和洁面产品清洁。','用干净毛巾轻按吸水，不用力揉搓。','如果觉得干，在皮肤微湿时抹一层惯用的保湿乳。','先把步骤做简单。产品引起刺痛时停用，不靠反复搓洗来追求清爽。'],
+[5,'查看课表时','给下一餐留出时间',2,'找到下一顿能坐下来吃饭的时间。','打开明天课表，找出最容易被挤掉的一餐。','给自己留一段不改作业、不看论文的吃饭时间。','提前想好去哪吃。赶早课时，顺路能买到的早餐也可以。','体重只用来记录起点。先照顾好上课和学习时的吃饭节奏。'],
+[6,'听完一条新闻后','用英语复述一条新闻',4,'说一句 “The main point is…” 并补完它。','打开 ECHO TNT，挑一段熟悉的新闻，听一遍，只记三个关键词。','关掉字幕，用 30 秒说清 What happened? 和 Why does it matter?','回听原声，借用一个你喜欢的语块，再说一遍。','只带走一个想复用的表达。今天的任务到这里就结束。'],
+[7,'发现自己还在反复想时','把担心写成下一步',2,'写下「我现在担心的是……」。','拿一张纸，把脑子里反复出现的问题写成一句话。','圈出今晚能直接做的最小一步。比如「给导师的问题写个标题」。','若这件事要等别人回复，就写下下次查看的时间，先放下纸。','今天没有答案也可以。试着把「我必须想明白」换成「我明天再看」。'],
+[0,'去理发店前','存一张理发沟通卡',5,'记下「露额、两侧自然、好打理」。','找一张自己满意的正面照，再留一张能看清后脑的侧面照。','跟理发师说「我想露额头，顶部留够能往侧后吹的长度，两侧收干净，别推太高。早上我只有三分钟打理。」','剪完请他演示发根往哪里吹。当天拍下正面和侧面，过一周再看看。','告诉理发师哪里容易翘、哪里容易塌，按发旋和发量调整。'],
+[1,'写完一段论文后','离开椅子，换个姿势',2,'把视线从屏幕移开，换个舒服的姿势。','先保存刚写完的一段，把手从键盘上拿开。','身体舒服时，起身去接水或在房间里随意走一小圈。','回来后换一种坐法，放松肩膀，继续下一小段。','不适就停，先休息。身体不舒服时不需要为了打卡勉强活动。'],
+[2,'晚饭后','定一个今晚收工的时间',1,'在手机上设一个收工提醒。','先看明早第一件事几点开始。','倒推洗漱、休息和放松需要的时间，写下今晚关电脑的时间。','用手机闹钟提醒自己，到点保存并离开书桌。','这个页面关闭后不会自动提醒。用你常用的手机闹钟就好。'],
+[3,'整理衣柜时','找出合适的裤长',5,'穿上常穿的鞋，看看裤脚有没有拖地。','选一条腰围舒服的裤子，穿上常穿的鞋，正面和侧面各看一次。','把裤脚向内折到刚碰鞋面的长度，比较自然垂下时的样子。','走几步再坐下，确认活动方便。量一量折了多少，下次改裤脚就有参考。','试一条直筒裤配短外套。合适的裤长取决于鞋和喜好。'],
+[4,'出门照镜子时','检查胡茬和领口',2,'对镜整理领口。','在自然光下看一眼胡茬和嘴角，按自己喜欢的风格整理。','检查眼镜镜片、领口和肩上有没有灰尘或头发。','把常用的镜布、梳子放在出门能顺手拿到的地方。','给自己设个结束点，检查一遍就出门。'],
+[5,'在食堂点餐时','搭好一份日常午餐',2,'看看今天有没有蔬菜可选。','选一份自己喜欢的主食，例如米饭或面。','配一份鸡蛋、豆腐、鱼或肉，再选一道蔬菜。','找个位置坐下，先把手机收起来，留点时间吃饭。','时间只计算选餐。饭慢慢吃，按自己的饥饱感和饮食需要调整。'],
+[6,'备课结束后','练一句自然的课堂追问',3,'大声说一次 “What makes you think so?”','假设学生说 “I like the old street.” 先接住他的观点。','试着问 “What do you like most about it?” 停几秒，给学生留出思考时间。','再换成 “Can you give us an example?” 比较两种问法会引出什么回答。','把最顺口的那句写进教案，下次微格教学时试试。'],
+[7,'晚饭后','主动联系一个在意的人',3,'写一句想和对方分享的小事。','想一个最近常想起的人。','从一件小事说起，例如「今天经过那家店，想起我们上次一起吃饭」。','愿意的话就发给对方。不方便时先存为草稿，也算完成。','只记录自己主动联系的动作，对方什么时候回复由对方决定。'],
+[0,'晚上照镜子时','找出发型最容易塌的地方',1,'记下哪个位置最先塌。','看一眼早上拍的照片，和现在做个比较。','只选一个地方观察，例如刘海、头顶或鬓角。','明早只改一处，比如把分缝向旁边移一点。','连续试几次，找到不用反复照镜子也能维持的做法。'],
+[1,'准备试讲时','练一次自然站姿',1,'双脚站稳，放松肩膀。','在能舒服站立时，让双脚自然分开，膝盖放松。','看向想象中的最后一排，手臂自然放下，说第一句课堂问候。','试着自然转身看黑板，再回到面向学生的位置。','不用刻意拔高或绷紧。站着不舒服时可以坐着练开场。'],
+[2,'临睡前','把手机放远一点',1,'把手机放到床边够不到的位置。','先检查明早的闹钟。','把充电线放到离床远一点、通风的桌面上。','手机放下后，关掉不需要的灯。','睡前不再打开页面补打卡。'],
+[3,'周末准备下周时','搭好一套试讲穿搭',5,'把明天要穿的上衣和裤子放在一起。','从衣柜拿出一件合肩衬衫、一条深色直筒裤和一双干净的鞋。','试着抬手写板书、转身和坐下，看看肩背和腰部是否自在。','把这套衣服挂在一起，拍张照存进手机的「试讲穿搭」。','不必先买新衣服。肩线、袖长、裤脚各合适，穿起来就省心。'],
+[4,'周末洗衣前','换洗贴脸的日用品',3,'取一条干净的擦脸巾。','把用过的毛巾和枕套放进待洗篮。','换上干净的备用枕套，毛巾挂到通风处。','把备用的一套放在容易拿到的地方。','把这件事和洗衣服放在同一天，减少额外提醒。'],
+[5,'晚上整理书包时','准备明早的早餐',2,'想好明早出门前吃什么。','看看明天是不是早课或家教日。','选好一份自己平时吃得惯的早餐，比如鸡蛋、面包和牛奶。','把能常温保存的部分放在显眼处，其余按包装要求存放。','起得晚时也给自己留一个能顺路吃饭的选择。'],
+[6,'走出教室后','记一个真实的英语表达',2,'把刚才想说却卡住的一句话记下来。','回想今天想说却没有顺利说出口的一句话。','找一个自己能自然说出来的版本，大声读一次。','换一个场景再用一次，把这个语块收入自己的表达库。','例如解释临时改期，可以试试 “Could we move it to Friday?”'],
+[7,'结束一天时','记一件和成绩无关的小事',1,'写下今天觉得舒服的一个瞬间。','想想今天有没有一个让你轻松的时刻。','只写看到、听到或尝到的细节，例如「回宿舍路上闻到桂花香」。','合上页面，不需要再总结道理。','哪怕今天什么大事都没做，也可以把喜欢的片刻留下来。']
+];
+const WALL=24,MOOD=25;
+base.push(
+[1,'下午离开书桌时','靠墙站立',1,'靠墙站立 30 秒，放松肩膀。','选一面空墙，背向墙站稳，脚跟离墙一小步。','双脚平放，膝盖放松。上背轻靠墙，双肩自然下垂，平视前方。','自然呼吸，站到舒服的时长就离开墙面。头和腰都不用硬贴墙。','不舒服时可以跳过。若有疼痛、麻木或头晕，立即停止。'],
+[7,'睡前放下手机时','情绪颗粒度练习',2,'选一个词，说清今天的感受。','回想今天最强烈的感受。','找到一个贴切的词。','记下触发它的具体事件。','想不出原因也没关系。']);
+function upgrade(x){
+ if(x?.v!==1)return x;
+ const shiftId=i=>Number.isInteger(i)&&i>=24?i+2:i;
+ const extend=ids=>{let p=ids.map(shiftId);p.splice(p.includes(2)?p.indexOf(2):p.length,0,WALL);return [...p,MOOD]};
+ x.plan=extend(x.plan);
+ for(let [s,d] of Object.entries(x.days)){
+ d.ids=s===today?extend(d.ids):d.ids.map(shiftId);
+ d.done=Object.fromEntries(Object.entries(d.done).map(([k,v])=>[String(+k)===k?shiftId(+k):k,v]));
+ }
+ x.v=2;return x
+}
+const KEY='daily.web.v3',pad=n=>String(n).padStart(2,'0'),ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),date=s=>new Date(s+'T12:00:00'),shift=(s,n)=>{let d=date(s);d.setDate(d.getDate()+n);return ymd(d)},diff=(a,b)=>Math.round((date(a)-date(b))/86400000),wd='日一二三四五六',short=s=>(+s.slice(5,7))+'月'+(+s.slice(-2))+'日',fmt=s=>short(s)+' · 周'+wd[date(s).getDay()];
+let today=ymd(new Date()),page=0,filter=-1,month=today.slice(0,7),db={v:2,start:today,plan:[0,1,WALL,2,MOOD],goal:4,days:{},custom:[],reviews:{},focus:0},writable=true,tm;
+const action=i=>i<base.length?base[i]:db.custom[i-base.length],all=()=>base.concat(db.custom),day=s=>db.days[s]||{ids:db.plan.slice(),done:{},note:'',lite:false},live=()=>db.days[today]??=day(today),count=s=>Object.keys(day(s).done).length,seven=(s=today)=>Array.from({length:7},(_,i)=>shift(s,i-6)),active=s=>count(s)>0;
+function valid(x){
+const str=s=>typeof s==='string'&&s.length<5000,dt=s=>/^\d{4}-\d\d-\d\d$/.test(s)&&ymd(date(s))===s, obj=o=>o&&typeof o==='object'&&!Array.isArray(o),num=(n,k)=>Number.isInteger(n)&&n>=0&&n<k;
+if(!obj(x)||x.v!==2||!dt(x.start)||!Array.isArray(x.custom)||!num(x.focus,8)||!num(x.goal-1,7)||!obj(x.days)||!obj(x.reviews))return false;
+const id=n=>num(n,base.length+x.custom.length),ids=a=>Array.isArray(a)&&a.length>0&&new Set(a).size===a.length&&a.every(id);
+return ids(x.plan)&&x.plan.length<=5&&x.custom.every(a=>Array.isArray(a)&&a.length===9&&num(a[0],8)&&num(a[3]-1,120)&&a.every((v,i)=>i===0||i===3||str(v)))&&Object.entries(x.days).every(([s,d])=>dt(s)&&ids(d.ids)&&str(d.note)&&typeof d.lite==='boolean'&&obj(d.done)&&(!d.feel||(d.done[MOOD]&&obj(d.feel)&&[d.feel.word,d.feel.event,d.feel.next].every(str)&&d.feel.word.trim().length>0))&&Object.entries(d.done).every(([k,v])=>String(+k)===k&&d.ids.includes(+k)&&[1,2].includes(v)))&&Object.entries(x.reviews).every(([s,v])=>dt(s)&&str(v));
+}
+try{let r=localStorage.getItem(KEY);if(r){let x=upgrade(JSON.parse(r));if(!valid(x))throw Error();db=x}}catch{writable=false;$('alert').textContent='未能读取本地数据，本次记录仅暂存。请在设置里导出备份。'}
+
+function flash(s){$('msg').textContent=s;clearTimeout(tm);tm=setTimeout(()=>$('msg').textContent='',2450)}
+const box=$('box'),closeBox=()=>box.close(),tile=c=>'<span class="tile" style="--c:'+cats[c][2]+';--t:'+cats[c][3]+'">'+ic(cats[c][1])+'</span>';
+function modal(title,html){stopClock();box.innerHTML='<div class="modal"><div class="spread"><h2 id="heading">'+esc(title)+'</h2>'+ib('x','closeBox()','关闭')+'</div>'+html+'</div>';if(!box.open)box.showModal();box.scrollTop=0}
+box.addEventListener('click',e=>{if(e.target===box)closeBox()});
+const focusList=['找到好打理的露额发型','让书桌坐起来更舒服','晚上按时合电脑','搭出一套利落的衣服','固定一个清洁步骤','给三餐留时间','让开口说英语更自然','给自己留一点空白'];
+const focusTips=['试试自然侧分，晚上看一眼哪边先塌。每天只改一个细节。','双脚有支撑，键盘拉近一点。写完一段，就换个姿势。','先定收工时间，再安排今晚能做完的事。','拿同一条裤子，试两种衣长。选自己更自在的那套。','把常用的护理用品放到刷牙时顺手就能拿到的位置。','提前看课表，为最容易挤掉的那一餐留个空档。','听完一条新闻就复述一句。周末再听一次自己的录音。','每天给自己一点不用交作业、也不用证明什么的时间。'];
+
+function go(n){page=n;filter=-1;month=today.slice(0,7);closeBox();render();window.scrollTo(0,0)}
+function render(){
+$('settings').innerHTML=ic('settings');
+$('nav').innerHTML=['今日行动','行动库','成长记录'].map((t,i)=>`<button class="${page===i?'on':''}" onclick="go(${i})">${ic(['home','books','chart'][i])}${t}</button>`).join('');
+$('main').innerHTML=[home,library,historyView][page]()+'<div class="bottom"><button onclick="cloudPanel()">设备同步</button>　·　<button onclick="settings()">设置与数据备份</button></div>';
+}
+const total=s=>seven(s).filter(active).length;
+function week(){return `<section class="card"><div class="spread"><h3>最近 7 天</h3><button class="text" onclick="go(2)">查看记录 ${ic('next')}</button></div>
+<div class="spread stats"><div><b>${total(today)}</b><span class="sub">天有行动</span></div><button class="badge" onclick="settings()">目标 ${db.goal} 天</button></div><div class="week">${seven().map(s=>`<button class="${s===today?'now':''} ${active(s)?'yes':''}" aria-label="${fmt(s)} 已做 ${count(s)} 项" onclick="past('${s}')">${s===today?'今天':'周'+wd[date(s).getDay()]}<span>${active(s)?ic('check'):+s.slice(-2)}</span></button>`).join('')}</div><div class="sub footline">${total(today)>=db.goal?'已达到目标。今天可以按自己的节奏来。':'每天做一件就算一次，间隔几天也能接着来。'}</div></section>`}
+function home(){
+const d=day(today),n=count(today),num=d.ids.length,first=d.ids.find(i=>!d.done[i]),lite=d.lite,dayNo=Math.max(1,1+diff(today,db.start)),returning=dayNo>2&&!active(shift(today,-1))&&!n;
+return `<section class="hero">${scene()}<div><div class="day row"><b>DAY ${pad(dayNo)}</b> ${fmt(today)}</div><h1>把自己重新养一遍</h1><p>${n===num?'今天的事做完了，剩下的时间留给自己。':n?'今天已经迈出一步，接下来量力而行。':returning?'欢迎回来。不用补昨天，今天做一件就好。':'慢慢来，今天为自己做一件小事就好。'}</p><button class="btn primary" onclick="${n===num?'go(2)':'detail('+first+',true)'}">${n===num?'看看成长记录':n?'继续下一项':'开始第一项'}${ic('arrow')}</button></div></section>
+<div class="layout home"><div class="stack left"><section class="card"><div class="spread"><h2>今日行动</h2><div class="switch">${['日常版','轻量版'].map((t,i)=>`<button class="${lite===!!i?'on':''}" aria-pressed="${lite===!!i}" onclick="mode(${!!i})">${t}</button>`).join('')}</div></div>
+<div class="spread info sub"><span>${lite?'任选一件，约 30 秒':(n===num?'今天已全部完成':'剩余共约 '+d.ids.reduce((sum,i)=>sum+(d.done[i]?0:action(i)[3]),0)+' 分钟')}</span><span class="mono">已完成 <strong>${n} / ${num}</strong></span></div><div class="track"><div style="width:${100*n/num}%"></div></div>
+${d.ids.map(i=>{let a=action(i),done=d.done[i];return `<div class="task ${done?'checked':''}"><button class="check" role="checkbox" aria-checked="${!!done}" aria-label="${esc(a[2])}" onclick="toggle(${i})" ${i===MOOD?'aria-haspopup="dialog"':''}>${ic('check')}</button>${tile(a[0])}<button class="content" onclick="detail(${i},true)"><span class="tag" style="color:${cats[a[0]][2]}">${cats[a[0]][0]}</span><h3>${esc(i===MOOD&&done?a[2]:(done?done===2:lite)?a[4]:a[2])}</h3><small>${esc(a[1])}　·　${i===MOOD&&done?"查看或修改":done===2?'轻量完成':done===1?'日常完成':lite?'约 30 秒':a[3]+' 分钟'}</small></button>${ib('next','detail('+i+',true)','查看步骤')}</div>`}).join('')}
+<div class="spread under"><button class="text" onclick="editPlan()">${ic('settings')} 调整清单</button><button class="text" onclick="go(1)">去行动库 ${ic('arrow')}</button></div></section>
+<section class="card note"><div class="spread"><h3>今日随手记</h3><span id="noteStatus" class="sub">${d.note&&writable?'已保存到本机':'选填'}</span></div><textarea rows="2" maxlength="1800" aria-label="今日随手记" oninput="writeNote(this.value)" placeholder="今天哪一刻感觉不错？或者，明天先做什么？">${esc(d.note)}</textarea></section></div>
+<div class="stack right">${week()}<section class="card focus">${plant}<div class="spread"><span class="row eyebrow">${ic('leaf')} 本周重点</span><button class="text" onclick="chooseFocus()">更换</button></div><h2>${focusList[db.focus]}</h2><p>${focusTips[db.focus]}</p><button class="text" onclick="toCat(${db.focus})">看看具体做法 ${ic('arrow')}</button></section></div></div>`}
+function writeNote(v){live().note=v;save();$('noteStatus').textContent=writable?'已保存到本机':'仅本次暂存'}
+function mode(v){live().lite=v;save();render()}
+function toggle(i){
+let d=live();if(!d.ids.includes(i))return;
+let done=d.done[i];if(i===MOOD)return feelings();if(done)delete d.done[i];else d.done[i]=d.lite?2:1;
+if(done&&!db.plan.includes(i)) d.ids=d.ids.filter(j=>j!==i);
+save();closeBox();render();flash(done?'已撤销这项记录':count(today)===1?'今天已经算数了。':count(today)===d.ids.length?'今天的行动都完成了。':'已记录这一步。')
+}
+function once(i){let d=live();if(!d.ids.includes(i))d.ids.push(i);toggle(i)}
+function detail(i,fromHome=false){if(i===MOOD)return feelings();let a=action(i),d=day(today),lite=(fromHome||i===WALL)&&d.lite;
+modal(a[2],`<div class="row desc">${tile(a[0])}<div>${cats[a[0]][0]} · ${a[3]} 分钟<br><small>${esc(a[1])}</small></div></div>
+${lite?'<div class="tip"><b>现在只做这一步</b><br>'+esc(a[4])+'</div>':''}
+${lite?'<details><summary>展开日常版步骤</summary>':''}
+<ol class="steps">${a.slice(5,8).filter(Boolean).map(t=>'<li><span>'+esc(t)+'</span></li>').join('')}</ol>
+${a[8]?'<div class="desc">'+esc(a[8])+'</div>':''}
+${lite?'</details>':'<div class="tip"><b>轻量版 · 约 30 秒</b><br>'+esc(a[4])+'</div>'}
+${i===WALL?clockFace(d.lite?30:60):""}
+${i===6?'<p class="desc"><a href="https://lda750786-sys.github.io/tnt/" rel="noopener noreferrer" target="_blank">打开 ECHO TNT ↗</a>（需要联网）</p>':''}
+<div class="under">${d.ids.includes(i)?`<button class="btn primary wide" onclick="toggle(${i})">${ic('check')}${d.done[i]?'撤销完成':d.lite?'完成轻量版':'完成今日行动'}</button>`:`<button class="btn primary wide" onclick="once(${i})">${ic('check')}只记录今天这一次</button><button class="btn wide under" onclick="add(${i})">${ic('add')}加入日常清单</button>`}</div>`)}
+let clockId,remaining,deadline,seconds;
+function stopClock(){clearInterval(clockId);clockId=null}
+box.addEventListener('close',()=>{if(!box.open)stopClock()});
+function clockFace(n){
+ seconds=n;remaining=n*1000;
+ return '<div class="stand"><div class="spread"><span>靠墙计时 · '+n+' 秒</span><button class="text" onclick="resetClock()">重置</button></div><div class="spread under"><strong id="clock" role="timer">'+(n===30?'00:30':'01:00')+'</strong><button id="play" class="btn primary" onclick="playClock()">开始计时</button></div><div id="clockHint" class="sub" aria-live="polite">计时可选，站好后再开始。</div></div>'
+}
+function showClock(){
+ let t=Math.ceil(remaining/1000);$('clock').textContent=pad(Math.floor(t/60))+':'+pad(t%60)
+}
+function resetClock(){stopClock();remaining=seconds*1000;showClock();$('play').textContent='开始计时';$('clockHint').textContent='计时可选，站好后再开始。'}
+function tick(){
+ if(!box.open||!$('clock'))return stopClock();
+ remaining=Math.max(0,deadline-Date.now());showClock();
+ if(!remaining){stopClock();$('play').textContent='再来一次';$('clockHint').textContent='时间到了，慢慢离开墙面。点下方按钮记录。'}
+}
+function playClock(){
+ if(clockId!=null){tick();stopClock();if(remaining){$('play').textContent='继续';$('clockHint').textContent='已暂停。'}return}
+ if(!remaining)resetClock();deadline=Date.now()+remaining;$('play').textContent='暂停';$('clockHint').textContent='自然呼吸，保持舒服。';clockId=setInterval(tick,200)
+}
+const words=[
+ ['烦躁','焦急','受挫','不耐烦','恼火','愤愤不平'],
+ ['不安','忐忑','担忧','紧张','心虚','不知所措'],
+ ['难过','失落','委屈','孤单','遗憾','内疚'],
+ ['疲惫','心累','倦怠','麻木','无力','厌烦'],
+ ['愉快','欣喜','自豪','感激','期待','有成就感'],
+ ['平静','安心','踏实','释然','满足','自在']
+];
+function feelings(){
+ let d=day(today),f=d.feel||{word:'',event:'',next:''},at=Math.max(0,words.findIndex(a=>a.includes(f.word)));
+ modal('情绪颗粒度练习',`<p class="desc">今天最明显的感受是什么？选一个大致的方向，再找更贴切的词。只记一个词也可以。</p>
+ <form onsubmit="logFeeling(event)" autocomplete="off">
+ <div class="row wrap moods" id="groups">${words.map(([w],i)=>'<button type="button" class="pill" onclick="wordGroup('+i+')">'+w+'</button>').join('')}</div>
+ <div class="row wrap moods" id="picks"></div>
+ <label class="field">更准确地说，我感到…<input id="feeling" required maxlength="35" value="${esc(f.word)}" oninput="wordHighlight()" placeholder="选上面的词，或用自己的话说"></label>
+ <label class="field">当时具体发生了什么？<small>选填</small><textarea id="cause" rows="2" maxlength="600" placeholder="例如，晚上改了三遍研究问题，还是没说清楚。">${esc(f.event)}</textarea></label>
+ <label class="field">我现在能为自己做什么？<small>选填</small><input id="way" maxlength="240" value="${esc(f.next)}" placeholder="今晚先收工，明早只改第一句。"></label>
+ <p class="sub">每天留一条，可以回来修改。开启同步后会加密上传，导出备份也会包含这段文字。</p>
+ <p id="wordError" class="danger" role="alert"></p>
+ <button class="btn primary wide under">${f.word?'保存修改':d.ids.includes(MOOD)?'保存并完成今天的练习':'只记录今天这一次'}</button>
+ </form>
+ ${d.done[MOOD]?'<button class="text under" onclick="eraseFeeling()">删除今天的情绪记录并撤销打卡</button>':''}
+ ${!db.plan.includes(MOOD)?'<button class="btn wide under" onclick="add(MOOD)">加入日常清单</button>':''}`)
+ wordGroup(at)
+}
+function wordGroup(i){
+ [...$('groups').children].forEach((el,n)=>{el.classList.toggle('on',n===i);el.setAttribute('aria-pressed',String(n===i))});
+ $('picks').innerHTML=words[i].slice(1).map(w=>'<button type="button" class="pill" onclick="pickWord(this.textContent)">'+w+'</button>').join('');
+ wordHighlight()
+}
+function pickWord(w){$('feeling').value=w;wordHighlight()}
+function wordHighlight(){
+ for(let el of $('picks').children){let on=el.textContent===$('feeling').value.trim();el.classList.toggle('on',on);el.setAttribute('aria-pressed',String(on))}
+ $('wordError').textContent=''
+}
+function logFeeling(e){
+ e.preventDefault();let word=$('feeling').value.trim();
+ if(!word)return $('wordError').textContent='写一个词，或者从上面选一个。';
+ let d=live();if(!d.ids.includes(MOOD))d.ids.push(MOOD);
+ d.feel={word,event:$('cause').value.trim(),next:$('way').value.trim()};
+ d.done[MOOD]=d.lite||!d.feel.event?2:1;
+ save();closeBox();render();flash(writable?'已记下，可以在成长记录里回看。':'仅本次暂存，请导出备份。')
+}
+function eraseFeeling(){
+ if(!confirm('删除今天的情绪记录并撤销这次打卡？其他记录会保留。'))return;
+ let d=live();delete d.feel;delete d.done[MOOD];if(!db.plan.includes(MOOD))d.ids=d.ids.filter(i=>i!==MOOD);
+ save();closeBox();render();flash('已删除今天的情绪记录。')
+}
+function feelingText(d){
+ let f=d.feel;if(!f)return '';
+ return '<div class="journal moodlog"><b>我感到'+esc(f.word)+'</b>'+(f.event?'\n当时发生了什么　'+esc(f.event):'')+(f.next?'\n给自己的下一步　'+esc(f.next):'')+'</div>'
+}
+function chooseFocus(){modal('更换本周重点','<p class="desc">每次只关注一个方向。选好后会一直保留到你下次更换，不会自动增加任务。</p>'+focusList.map((t,c)=>`<button class="wide row item" onclick="setFocus(${c})">${tile(c)}${t}${db.focus===c?ic('check'):''}</button>`).join(''))}
+function setFocus(c){db.focus=c;save();closeBox();render()}
+function toCat(c){go(1);filter=c;render()}
+function library(){
+return `<div class="pagehead spread"><div><h1>行动库</h1><p class="sub">选 1–5 件每天做，或点「看步骤」只记一次。</p></div><button class="btn primary" onclick="customForm()">${ic('add')}自定义行动</button></div>
+<div class="filters row wrap">${['全部',...cats.map(c=>c[0])].map((t,i)=>`<button class="pill ${filter===i-1?'on':''}" onclick="toCat(${i-1})">${t}</button>`).join('')}</div>
+<div class="grid">${all().map((a,i)=>{if(filter!==-1&&filter!==a[0])return '';let has=db.plan.includes(i);return `<section class="card library"><div class="spread"><div class="row">${tile(a[0])}<small>${cats[a[0]][0]}</small></div><small>${a[3]} 分钟</small></div><h3>${esc(a[2])}</h3><p>${esc(a[1])}，${esc(a[4])}</p><div class="spread"><button class="text" onclick="detail(${i})">看步骤 ${ic('next')}</button><button class="btn" onclick="${has?'editPlan()':'add('+i+')'}">${ic(has?'check':'add')}${has?'已在清单':'加入清单'}</button></div></section>`}).join('')}</div>`}
+function editPlan(){let d=day(today);modal('调整日常清单',`<p class="desc">选 1–5 件每天重复的小事。修改从今天起生效，过去的记录会保留。今天做过的动作换下后，仍会留在今天的记录里。</p>${db.plan.map((i,j)=>`<div class="row item">${tile(action(i)[0])}<span class="grow">${esc(action(i)[2])}</span>${j?ib('prev','moveUp('+j+')','向前移动'):''}${ib('x','removeItem('+i+')','移出日常清单',db.plan.length===1)}</div>`).join('')}<button class="btn wide under" onclick="go(1)">${ic('books')}从行动库添加或替换</button>`)}
+function syncPlan(){let d=live();d.ids=[...db.plan,...d.ids.filter(i=>d.done[i]&&!db.plan.includes(i))];save();render()}
+function removeItem(i){if(db.plan.length===1)return;live();db.plan=db.plan.filter(j=>i!==j);syncPlan();editPlan()}
+function moveUp(j){let p=db.plan;[p[j],p[j-1]]=[p[j-1],p[j]];syncPlan();editPlan()}
+function add(i){
+if(db.plan.includes(i))return editPlan();
+if(db.plan.length<5)return change(i,-1);
+modal('想换下哪一项？','<div class="desc">你的清单已有五项。换入「'+esc(action(i)[2])+'」后，每天重复。已完成的记录会保留。</div>'+db.plan.map(j=>`<button class="wide item row" onclick="change(${i},${j})">${tile(action(j)[0])}<span class="grow" style="text-align:left">${esc(action(j)[2])}</span><span class="text">替换</span></button>`).join(''))}
+function change(i,j){live();if(j<0)db.plan.push(i);else db.plan[db.plan.indexOf(j)]=i;syncPlan();go(0);flash('日常清单已更新')}
+function customForm(){modal('添加自己的行动',`<form onsubmit="createAction(event)"><label class="field">方向<select name="cat">${cats.map((a,i)=>'<option value="'+i+'" '+(filter===i?'selected':'')+'>'+a[0]+'</option>').join('')}</select></label>
+<label class="field">行动名称<input name="title" required maxlength="40" placeholder="例如，练习试讲开场"></label><label class="field">什么时候做<input name="when" required maxlength="28" placeholder="例如，备课结束后"></label><label class="field">日常版步骤（每行一步，最多三步）<textarea name="steps" required rows="3" maxlength="500"></textarea></label><label class="field">忙时只做哪一步<input name="small" required maxlength="60" placeholder="例如，大声说一句开场白"></label><label class="field">预计用时　<input name="mins" type="number" value="3" required min="1" max="120"> 分钟</label><p class="danger" id="err"></p><button class="btn primary wide under">保存到行动库</button></form>`)}
+function createAction(e){e.preventDefault();let f=new FormData(e.target),v=k=>f.get(k).trim(),s=v('steps').split(/\r?\n/).filter(a=>a.trim());if(!s.length||s.length>3||!v('title')||!v('when')||!v('small'))return $('err').textContent='请填写名称、时间、轻量动作与 1–3 步做法。';db.custom.push([+v('cat'),v('when'),v('title'),+v('mins'),v('small'),s[0],s[1]||'',s[2]||'','']);save();filter=+v('cat');closeBox();render();detail(all().length-1)}
+
+function moveMonth(n){let x=date(month+'-01');x.setMonth(x.getMonth()+n);month=ymd(x).slice(0,7);render()}
+function past(s){let d=day(s),ids=d.ids.filter(i=>d.done[i]);modal(fmt(s),`<p class="desc">${ids.length?'做了 '+ids.length+' 件事':'这天还没有行动记录。'}</p>${ids.map(i=>`<div class="row item">${tile(action(i)[0])}<span class="grow">${esc(d.done[i]===2?action(i)[4]:action(i)[2])}</span><small>${d.done[i]===2?'轻量':'日常'}</small></div>`).join('')}${feelingText(d)}<div class="journal">${esc(d.note)}</div>${s===today?'<button class="btn wide under" onclick="go(0)">回到今日行动</button>':''}`)}
+function historyView(){
+let first=month+'-01',limit=new Date(+month.slice(0,4),+month.slice(5),0).getDate(),days=Array.from({length:limit},(_,i)=>month+'-'+pad(i+1)),dates=Object.keys(db.days).filter(s=>s<=today),recent=seven(),journal=dates.filter(s=>(day(s).note.trim()||day(s).feel)).sort().reverse(),monday=shift(today,-((date(today).getDay()+6)%7)),prev=Object.keys(db.reviews).filter(s=>s<monday&&db.reviews[s]).sort().reverse(),freq=c=>recent.filter(s=>day(s).ids.some(i=>day(s).done[i]&&action(i)[0]===c)).length;
+return `<div class="pagehead"><h1>成长记录</h1><p class="muted">从 ${db.start} 开始，已有 <b>${dates.filter(active).length}</b> 天为自己做了点事，累计完成 <b>${dates.reduce((a,s)=>a+count(s),0)}</b> 次行动。</p></div><div class="layout"><div class="stack"><section class="card"><div class="spread"><h2>${month.slice(0,4)} 年 ${+month.slice(5)} 月</h2><div class="row">${ib('prev','moveMonth(-1)','上个月',month<=db.start.slice(0,7))}<button class="text" onclick="go(2)">本月</button>${ib('next','moveMonth(1)','下个月',month>=today.slice(0,7))}</div></div>
+<div class="cal">${[...'一二三四五六日'].map(t=>'<small>'+t+'</small>').join('')}${'<span></span>'.repeat((date(first).getDay()+6)%7)}${days.map(s=>`<button class="${s===today?'now ':''}${active(s)?'yes ':''}${(day(s).note.trim()||day(s).feel)?'dot':''}" ${s>today||s<db.start?'disabled':''} onclick="past('${s}')" aria-label="${fmt(s)}，已做 ${count(s)} 项">${+s.slice(-2)}</button>`).join('')}</div><div class="spread sub"><span>绿色代表有行动，橙点代表有笔记或情绪记录</span><span>共 ${days.filter(active).length} 天</span></div></section>
+<section class="card"><h3>情绪与随手记</h3>${journal.length?journal.map(s=>`<div class="footline"><button class="text" onclick="past('${s}')">${s} ${ic('next')}</button>${feelingText(day(s))}<div class="journal">${esc(day(s).note)}</div></div>`).join(''):'<p class="desc under">今天穿了什么、哪一刻觉得舒服，都可以记在这里。</p><button class="text under" onclick="go(0)">回首页写一句 '+ic('arrow')+'</button>'}</section></div>
+<div class="stack"><section class="card"><h3>这周的回顾</h3><p class="desc under">${short(monday)} — ${short(shift(monday,6))}</p><p class="desc">哪件事最容易坚持？下周想把哪一步变得更简单？</p><textarea rows="4" maxlength="1800" aria-label="这周的回顾" class="under" placeholder="我想保留……&#10;我准备把……改成……" oninput="review('${monday}',this.value)">${esc(db.reviews[monday])}</textarea><div class="spread under"><small id="reviewStatus">${writable?'自动保存':'仅本次暂存'}</small><button class="text" onclick="editPlan()">调整清单 ${ic('arrow')}</button></div>${prev.length?'<details class="footline"><summary>以前的回顾</summary>'+prev.map(s=>'<p class="sub under">'+s+' 那周</p><div class="journal">'+esc(db.reviews[s])+'</div>').join('')+'</details>':''}</section>
+<section class="card"><h3>最近 7 天的行动</h3>${cats.map((a,c)=>freq(c)?`<div class="row item">${tile(c)}<span class="grow">${a[0]}</span><b>${freq(c)} 天</b></div>`:'').join('')||'<p class="desc under">从最容易的一件开始，做过的方向会显示在这里。</p>'}</section></div></div>`}
+function review(s,v){db.reviews[s]=v;save();$('reviewStatus').textContent=writable?'已保存到本机':'仅本次暂存'}
+function settings(){modal('设置与备份',`<div class="row desc"><button class="text" onclick="cloudPanel()">手机与电脑同步 · ${esc(cloudState)}</button></div><div class="footline"><label class="spread"><b>近 7 天的行动目标</b><select style="width:92px" onchange="db.goal=+this.value;save();render()">${Array.from({length:7},(_,i)=>'<option value="'+(i+1)+'" '+(db.goal===i+1?'selected':'')+'>'+(i+1)+' 天</option>').join('')}</select></label><p class="desc">一天做任意一项就算一天，轻量版也算。中断后从今天接着做，之前的记录都会保留。</p></div><div class="footline"><h3>我的数据</h3><p class="desc">默认保存在当前浏览器。开启同步后，清单、打卡、情绪日记和回顾会加密写入私有仓库，旧版本会留在提交历史。桌面离线版可以先导出，再在这里导入。备份是明文文件，请妥善保存。</p><div class="row"><button class="btn primary grow" onclick="backup()">导出备份</button><button class="btn grow" onclick="$('upload').click()">导入备份</button></div><p id="importError" class="danger"></p></div>
+<details class="footline"><summary>关于体态和护理</summary><p class="desc">动作以舒适为准。身体不适时先停止，按医生建议就诊。</p><p class="sub"><a target="_blank" rel="noreferrer" href="https://www.cuh.nhs.uk/patient-information/seating-and-ergonomics/">剑桥大学医院 · 桌椅与坐姿</a>　<a target="_blank" rel="noreferrer" href="https://www.aad.org/public/everyday-care/skin-care-basics/care/face-washing-101">美国皮肤科学会 · 洗脸</a></p></details>`)}
+function backup(){let a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.href=url;a.download='成长记录-'+today+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)}
+let pending;
+$('upload').onchange=async e=>{let f=e.target.files[0];if(!f)return;e.target.value='';try{if(f.size>12e6)throw Error();let x=upgrade(JSON.parse(await f.text()));if(!valid(x)||x.start>today)throw Error();pending=x;modal('确认恢复备份',`<p class="desc">这份备份始于 ${x.start}，有 ${Object.values(x.days).filter(d=>Object.keys(d.done).length).length} 天行动记录。恢复后将替换本机记录。如果已连接，还会同步这次修改。</p><button class="text" onclick="backup()">先导出当前记录</button><div class="row under"><button class="btn grow" onclick="pending=null;settings()">取消</button><button class="btn primary grow" onclick="restore()">确认覆盖并恢复</button></div>`)}catch{modal('没有导入','<p class="desc">请使用本系统导出的有效 JSON 备份。当前记录未改变。</p>')}}
+function restore(){if(!pending)return;db=pending;pending=null;writable=true;$('alert').textContent='';save();go(0);flash(writable?'备份已恢复':'已载入，当前浏览器无法保存')}
+function rollover(){let t=ymd(new Date());if(t===today)return;if(box.open||['INPUT','TEXTAREA'].includes(document.activeElement.tagName))return;today=t;month=t.slice(0,7);render()}
+window.addEventListener('focus',rollover);setInterval(rollover,15000);
+window.addEventListener('storage',e=>{if(e.key===KEY&&e.newValue)try{let x=upgrade(JSON.parse(e.newValue));if(valid(x)){db=x;if(!box.open&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName))render()}}catch{}});
+
+// Cloud sync. Browser-only credentials. Only connect to the owner's private repo.
+const json=JSON.stringify,copy=x=>JSON.parse(json(x)),blank=copy(db),same=(a,b)=>json(a)===json(b);
+const masterKey='slow.growth.web.v3',ancestorKey=masterKey+'.common';
+const encoder=new TextEncoder(),decoder=new TextDecoder();
+function b64(a){let out='';a=new Uint8Array(a);for(let i=0;i<a.length;i+=8192)out+=String.fromCharCode(...a.subarray(i,i+8192));return btoa(out)}
+const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),randomBytes=n=>crypto.getRandomValues(new Uint8Array(n));
+async function seal(value,key){
+ let iv=randomBytes(12);
+ return {iv:b64(iv),data:b64(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,encoder.encode(json(value))))}
+}
+async function unseal(blob,key){
+ return JSON.parse(decoder.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes(blob.iv)},key,bytes(blob.data))))
+}
+async function derive(password,salt){
+ let raw=await crypto.subtle.importKey('raw',encoder.encode(password),'PBKDF2',false,['deriveKey']);
+ return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:bytes(salt),iterations:600000},raw,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])
+}
+function vault(action,value){
+ return new Promise((resolve,reject)=>{
+  const req=indexedDB.open(masterKey,1);
+  req.onupgradeneeded=()=>req.result.createObjectStore('device');
+  req.onerror=()=>reject(Error('设备存储不可用'));
+  req.onsuccess=()=>{
+   const con=req.result,tx=con.transaction('device',action==='read'?'readonly':'readwrite'),o=tx.objectStore('device');
+   let op=action==='read'?o.get('link'):action==='forget'?o.delete('link'):o.put(value,'link');
+   tx.oncomplete=()=>{con.close();resolve(op.result)};
+   tx.onabort=()=>{con.close();reject(Error('设备存储失败'))};
+  }
+ })
+}
+async function remember(creds){
+ let key=await crypto.subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+ await vault('save',{key,locked:await seal(creds,key)})
+}
+let link=null,busy=false,queued=false,delay,rev=0,conflict=null,common=null,cloudState='本机记录',errorHint='',needsRender=false;
+const labelState=(s,why='')=>{cloudState=s;errorHint=why;$('cloudText').textContent=s;$('cloud').title=why||s;$('cloud').classList.toggle('warn',!!why)};
+const userName=location.hostname.split('.')[0];
+const issue=(msg)=>{throw new Error(msg)};
+const dir=()=> 'https://api.github.com/repos/'+userName+'/'+link.repo;
+async function api(path='',payload){
+ const ctrl=new AbortController(),timeout=setTimeout(()=>ctrl.abort(),18000);
+ try{
+ let r=await fetch(dir()+path,{credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',signal:ctrl.signal,method:payload?'PUT':'GET',headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+link.token,...(payload?{'Content-Type':'application/json'}:{})},body:payload?json(payload):undefined});
+ if(r.status===404&&path&&!payload)return null;
+ if([409,422].includes(r.status)&&payload)issue('版本已变化，点「立即同步」重新合并。');
+ if(!r.ok)issue([401,403,404].includes(r.status)?'无法读写。检查令牌有效期、所选私有仓库和 Contents 读写权限。':'GitHub 暂时无法响应，请稍后重试。');
+ return await r.json()
+ }finally{clearTimeout(timeout)}
+}
+const recordPath='/contents/sync/growth-v1.json';
+async function remote(){
+ const repo=await api();
+ if(repo.private!==true||repo.owner.login.toLowerCase()!==userName||repo.name.toLowerCase()!==link.repo.toLowerCase())issue('请指定此账号下的私有仓库。系统拒绝向公开仓库写入。');
+ let file=await api(recordPath);
+ if(!file){
+  if(common?.sha)issue('云端文件不存在，请检查仓库和权限，避免误建新记录。');
+  return {data:null,sha:null,salt:b64(randomBytes(16))}
+ }
+ if(common&&common.sha===file.sha)return {...common};
+ if(file.encoding!=='base64'||!file.content)issue('云端文件过大或格式有误，已保留本机记录。');
+ let env=JSON.parse(decoder.decode(bytes(file.content)));
+ if(env.v!==1)issue('无法识别云端记录。');
+ let data;
+ try{data=await unseal(env,await derive(link.secret,env.salt))}catch{issue('同步口令不匹配。请用第一台设备的口令重新连接。')}
+ if(!valid(data))issue('云端格式不正确，已停止写入。');
+ return {data,sha:file.sha,salt:env.salt}
+}
+async function send(data,remoteState){
+ let {sha,salt}=remoteState;
+ let envelope={v:1,salt,...await seal(data,await derive(link.secret,salt))};
+ let raw=encoder.encode(json(envelope));if(raw.length>980000)issue('记录已接近单文件上限，请导出备份。');
+ let result=await api(recordPath,{message:'同步加密记录',content:b64(raw),...(sha?{sha}:{})});
+ return {data,sha:result.content.sha,salt}
+}
+
+function mergeState(ancestor,mine,theirs,force=''){
+ let problems=[],start=mine.start<theirs.start?mine.start:theirs.start;
+ let baseData=ancestor||blank;
+ function join(base,left,right,where){
+  if(same(left,right))return left;
+  if(same(left,base))return right;
+  if(same(right,base))return left;
+  let object=x=>x&&typeof x==='object'&&!Array.isArray(x);
+  if(object(left)&&object(right)&&!where.endsWith('.feel')){
+   let entries=[];
+   for(let k of new Set([...Object.keys(left),...Object.keys(right)])){
+    let b=base?.[k];
+    if(where==='days'&&!b)b={ids:baseData.plan,done:{},note:'',lite:false};
+    let value=join(b,left[k],right[k],where+'.'+k);
+    if(value!==undefined)entries.push([k,value])
+   }
+   return Object.fromEntries(entries)
+  }
+  problems.push(where);return force==='remote'?right:left
+ }
+ let result={start,v:2};
+ for(let k of ['plan','goal','custom','focus','days','reviews'])result[k]=join(baseData[k],mine[k],theirs[k],k);
+ if(problems.includes('custom')||!valid(result))return {problems:['全部记录（清单结构不同）'],result:force==='remote'?theirs:mine};
+ return {problems,result:copy(result)}
+}
+function cacheBase(){
+ try{localStorage.setItem(ancestorKey,json({repo:link.repo,...common}))}catch{}
+}
+function storeDevice(){
+ if(!writable)return;
+ try{localStorage.setItem(KEY,json(db))}catch{writable=false;$('alert').textContent='本机保存失败，请立即导出备份。'}
+}
+function save(){storeDevice();rev++;if(link&&!conflict){labelState('等待同步');later(1000)}}
+function later(ms){clearTimeout(delay);delay=setTimeout(()=>sync(),ms)}
+const editing=()=>box.open||['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName);
+function refreshWhenFree(){
+ if(needsRender&&!editing()){needsRender=false;render()}
+}
+async function sync(force='',seenSha){
+ if(!link||conflict)return;
+ if(busy){queued=true;return}
+ busy=true;labelState('同步中…');clearTimeout(delay);
+ try{
+ let remoteState=await remote();
+ if(!link)return;
+ if(force&&remoteState.sha!==seenSha)force='';
+ let current=copy(db),begin=rev;
+ let merged=remoteState.data?mergeState(common?.data,current,remoteState.data,force):{result:current,problems:[]};
+ if(merged.problems.length&&!force){
+  conflict={...remoteState,problems:merged.problems};
+  labelState('需要确认','两台设备修改了同一处，点此处理。');if(!editing())showConflict();return
+ }
+ let data=merged.result;
+ if(!same(current,data)){
+  db=copy(data);storeDevice();needsRender=true;refreshWhenFree()
+ }
+ common=remoteState;
+ if(!same(remoteState.data,data))common=await send(data,remoteState);
+ cacheBase();
+ if(rev!==begin)queued=true;
+ labelState(queued?'等待同步':'已同步');
+ }catch(e){
+ labelState('未同步',e.name==='AbortError'||e instanceof TypeError?'网络未连接，已暂停同步。重新联网后自动重试。':e.message);
+ }finally{
+ busy=false;
+ if(queued&&!conflict){queued=false;later(650)}
+ }
+}
+function showConflict(){
+ if(!conflict)return;
+ let fields=conflict.problems.map(s=>s.replace('days.','').replace('reviews.','每周回顾 ').replace('.note',' 随手记').replace('.feel',' 情绪').replace('.done.',' 行动编号 ')).slice(0,4).join('、');
+ modal('两边都有改动','<p class="desc">冲突位置　'+esc(fields)+'</p><p class="desc">选择要保留的一边。没有冲突的记录会自动合并。若清单结构不同，选择将应用于整份记录。</p><button class="text" onclick="backup()">先导出本机备份</button><div class="row wrap under"><button class="btn grow" onclick="resolveChoice(1)">保留本机</button><button class="btn primary grow" onclick="resolveChoice(2)">保留云端</button></div>')
+}
+function resolveChoice(i){let seen=conflict.sha;conflict=null;closeBox();sync(i===1?'mine':'remote',seen)}
+async function connect(creds,keep=false){
+ if(busy)return;
+ if(!/^[a-z0-9][a-z0-9._-]{0,90}$/i.test(creds.repo)||!creds.token.startsWith('github_pat_')||creds.secret.length<10)return $('cloudError').textContent='请核对仓库名、细粒度令牌及至少 10 位的同步口令。';
+ link=creds;common=null;conflict=null;closeBox();
+ try{
+ let saved=JSON.parse(localStorage.getItem(ancestorKey));
+ if(saved?.repo===creds.repo&&valid(saved.data))common={...saved,sha:null};
+ }catch{}
+ await sync();
+ if(cloudState==='未同步'&&!common?.sha){
+ let msg=errorHint;link=null;common=null;labelState('连接失败',msg);if(!box.open)cloudPanel();return
+ }
+ if(keep&&link)try{await remember(creds)}catch{flash('本机无法记住授权，本次打开期间仍可使用。')}
+}
+async function unlink(){
+ if(busy)return flash('正在同步，请稍后重试。');
+ clearTimeout(delay);link=null;common=null;conflict=null;queued=false;
+ try{await vault('forget')}catch{flash('请在 GitHub 撤销此设备的令牌。')}
+ labelState('本机记录');closeBox();flash('已断开。两边原有的记录都保留。')
+}
+function cloudPanel(){
+ if(conflict)return showConflict();
+ if(link){
+ modal('设备同步',`<div class="tip"><b>${esc(cloudState)}</b>　${esc(errorHint||'已连接到私有仓库 '+link.repo)}</div><button class="btn primary wide" onclick="closeBox();sync()">立即同步</button>
+ <p class="desc">两台设备使用同一个私有仓库和相同的同步口令。打开网页、切回前台和修改后会自动同步。请等到「已同步」再关闭。</p>
+ <p class="desc">云端保存加密记录和版本历史。本机记录和导出备份为明文。断开连接会清除本机记住的授权，已有记录会保留。</p><button class="text" onclick="unlink()">断开并忘记授权</button>`);return
+ }
+ let suggested=(new URLSearchParams(location.hash.slice(1))).get('repo')||'';
+ const url='https://github.com/settings/personal-access-tokens/new?name=Growth-'+Math.floor(Date.now()/1000)+'&target_name='+encodeURIComponent(userName)+'&contents=write&expires_in=90';
+ modal('手机与电脑同步',`
+ <p class="desc">当前仅保存在本机。先在电脑上连接，再用手机打开同一网址。两端可用各自的令牌，需使用同一个同步口令。</p>
+ ${errorHint?'<p class="danger">'+esc(errorHint)+'</p>':''}
+ <details open><summary>怎样获取 GitHub 授权？</summary>
+ <ol class="steps"><li><span><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">创建细粒度令牌</a>，在 Repository access 中选 Only select repositories，只勾选存放记录的私有仓库。</span></li><li><span>确认只有 Contents 读写和默认的 Metadata 只读。生成令牌，复制到下方。不要发给任何人。</span></li></ol>
+ </details>
+ <form onsubmit="beginLink(event)">
+ <label class="field">私有仓库名<input required id="repoName" value="${esc(suggested)}" maxlength="91" autocapitalize="none" placeholder="只填仓库名，不含账号和网址"></label>
+ <label class="field">GitHub 细粒度令牌<input type="password" id="pat" required autocomplete="off" placeholder="github_pat_…"></label>
+ <label class="field">同步口令 · 两台设备必须相同<input id="secret" type="password" autocomplete="off" required minlength="10" placeholder="首次自定，至少 10 位，请妥善保管"></label>
+ <label class="row sub"><input style="width:auto" type="checkbox" id="trust">在这台私人设备上记住授权和口令</label>
+ <p class="sub under">只向 GitHub 发送授权和加密后的记录。若遗忘口令，云端记录无法解密。仅在信任此网站及同域其他应用时记住授权。共用设备请勿连接。</p>
+ <p class="danger" id="cloudError" role="alert"></p><button class="btn primary wide under">连接并合并记录</button></form>`)
+}
+function beginLink(e){
+ e.preventDefault();let c={repo:$('repoName').value.trim(),token:$('pat').value.trim(),secret:$('secret').value};
+ let keep=$('trust').checked;$('pat').value='';$('secret').value='';connect(c,keep)
+}
+async function boot(){
+ try{let record=await vault('read');if(record&&!link)await connect(await unseal(record.locked,record.key))}catch{labelState('本机记录','请重新连接。')}
+}
+window.addEventListener('focus',()=>{if(link)later(500)});
+window.addEventListener('online',()=>later(300));
+window.addEventListener('visibilitychange',()=>{if(link&&document.visibilityState==='visible')later(300)});
+window.addEventListener('blur',()=>{if(link&&!busy&&cloudState==='等待同步')later(10)});
+window.addEventListener('focusout',()=>setTimeout(refreshWhenFree,120));
+box.addEventListener('close',refreshWhenFree);
+setInterval(()=>{if(link&&document.visibilityState==='visible'&&!editing()&&!busy)sync()},45000);
+
+storeDevice();render();boot();
+</script></body></html>
