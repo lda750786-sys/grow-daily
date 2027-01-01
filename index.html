@@ -30,6 +30,18 @@ dialog{margin:auto;color:inherit;border:none;border-radius:22px;padding:0;width:
 .minutes{background:#eef5ee;border-radius:15px;padding:15px;margin:16px 0}.minutes input{width:77px;padding:6px 10px}.minutes .row,.rating{gap:7px;margin:12px 0}.minutes .pill{padding:7px 12px}.minutes small{color:#496c60}.editorBar{position:sticky;bottom:-1px;margin-top:12px;display:flex;justify-content:space-between;align-items:center;padding:12px 0 4px;background:white;border-top:1px solid var(--line)}
 .quickTools{padding:4px 0;border-top:1px solid var(--line)}.otherTime{margin-top:12px;color:var(--g);font-weight:500}.memoBtn{margin-top:14px;background:white;border:1px solid #bfd9ce}.memoEntry,.lastTry{background:#f1f6f1;font-size:14px;white-space:pre-wrap;border-radius:14px;margin-top:12px;padding:13px 16px}.memoEntry .row,.memoEntry p{margin-top:8px}.memoEntry strong,.lastTry b{font-size:13px;color:#28624b}.outcome{background:white;color:#42674d;padding:2px 9px;font-weight:600;border-radius:8px;font-size:13px}.rating .pill{flex:1;padding:9px 7px}.stand .btn{padding:10px 13px}
 @media(max-width:490px){.task .writeBtn{padding:8px;font-size:13px}.task small{display:block}.task{gap:8px}.library .libtools{gap:11px}.stand strong{font-size:31px}.memoEntry{padding:12px}.modal .field input,.modal .field textarea{font-size:16px}.modal .spread{gap:7px}.stand{padding:13px}.modal .item{align-items:flex-start}}
+
+.discard{display:inline-flex;align-items:center;justify-content:center;gap:4px;font-size:14px;color:#866052;padding:7px 6px;border-radius:9px;flex:none}
+.discard:hover:not(:disabled){background:#fff1ea;color:#993d22}.btn.removeNow,.btn.removeNow:hover{background:#9f4629;color:white}.trash:not(.on){border-style:dashed}
+.wearJump{padding:13px 18px;margin-bottom:18px;border-radius:16px;background:#eaf1f5;text-align:left;width:100%;font-size:15px;color:#274d68}
+.wearJump .text{color:#345d7a;flex:none}.wearJump small{display:block;color:#496982;font-size:14px;line-height:1.6}.wearJump .tile{background:#fff!important}
+.wardrobe{margin-bottom:24px}.wardrobe>.desc{margin:7px 0 15px}.fitHeading{margin:0 0 15px}.fitGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.garment{padding:18px 20px 13px;background:#eff5f9;border-radius:16px;min-width:0;overflow-wrap:anywhere;display:flex;flex-direction:column;color:#2b536b;gap:8px}
+.garment.bottomFit{background:#edf5ee;color:#225740}.garment h3{font-size:16px;line-height:1.5}.garment small{color:inherit;font-size:13px}.garment svg{flex:none}
+.garment .spread:last-child{margin-top:auto;padding-top:8px;min-height:41px;border-top:1px solid #14393a18}.garment .text{min-height:36px;color:inherit}
+.fitValue{font-size:clamp(20px,2.4vw,27px);font-weight:650;line-height:1.35;font-variant-numeric:tabular-nums}.garment p{font-size:14px;line-height:1.7}.fitNote{white-space:pre-wrap}
+.wardrobe details{font-size:14px;margin-top:15px}.wardrobe details p{margin-top:9px}.fitForm .row>.field{min-width:0;flex:1;margin:10px 0}.fitLengths{padding:14px 16px;border-radius:14px;background:#edf4f8;color:#284c65}.fitLengths input[type=number],.fitExtras input[type=number]{width:100%;min-width:0;background:white;padding:10px 9px;font-size:16px}.fitLengths small{color:#4d6678}
+@media(max-width:680px){.fitGrid{grid-template-columns:1fr}.garment{padding:15px}.wearJump{padding:12px}.wearJump .tile{display:none}.wearJump small{font-size:13px}.wardrobe .btn{padding:9px 12px}.fitExtras{gap:7px}}
 </style></head><body>
 <header><div class="inner"><button class="brand" onclick="go(0)"><svg viewBox="0 0 42 40" aria-hidden="true"><circle cx="30" cy="9" r="5.5" fill="#efa15a"/><path d="M1 31 15 7q2-3 4 0l8 14-6 3-4-8-9 15Z" fill="#1a6650"/><path d="M11 33Q20 17 34 16l7 15q-18-6-30 2" fill="#6a9e74"/><path d="M6 36q16-12 35-3Q19 31 6 36" fill="#1a6650"/></svg>慢慢长大</button><nav id="nav"></nav><div class="me row"><button class="icon" id="settings" aria-label="设置与备份" onclick="settings()"></button><button id="cloud" onclick="cloudPanel()" aria-label="设备同步" class="row"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 19a5 5 0 0 1-1-9.9A7 7 0 0 1 18.7 9a5 5 0 0 1-.7 10H6Z"/><path d="M9 13l2 2 4-4"/></svg><span id="cloudText" aria-live="polite">本机记录</span></button></div></div></header><div id="alert" role="alert"></div><main id="main"></main><aside id="timerDock" class="spread" hidden><button class="spread grow" onclick="if(timer)detail(timer.id,true)" aria-label="打开计时中的行动"><span class="grow" id="timerName"></span><b id="timerLeft"></b></button><button onclick="clearTimer()" aria-label="停止计时">结束</button></aside><dialog id="box" aria-labelledby="heading"></dialog><div id="msg" class="msg" role="status"></div><input id="upload" type="file" accept=".json,application/json" hidden>
 <script>
@@ -145,10 +157,10 @@ const action=i=>db.edits?.[i]??(i<base.length?base[i]:db.custom[i-base.length]),
 function valid(x){
 const str=s=>typeof s==='string'&&s.length<5000,dt=s=>/^\d{4}-\d\d-\d\d$/.test(s)&&ymd(date(s))===s, obj=o=>o&&typeof o==='object'&&!Array.isArray(o),num=(n,k)=>Number.isInteger(n)&&n>=0&&n<k;
 if(!obj(x)||x.v!==2||!dt(x.start)||!Array.isArray(x.custom)||!num(x.focus,8)||!num(x.goal-1,7)||!obj(x.days)||!obj(x.reviews))return false;
-const id=n=>num(n,base.length+x.custom.length),ids=a=>Array.isArray(a)&&a.length>0&&new Set(a).size===a.length&&a.every(id);
+const id=n=>num(n,base.length+x.custom.length),ids=a=>Array.isArray(a)&&new Set(a).size===a.length&&a.every(id);
 const fields=(map,check)=>map===undefined||(obj(map)&&Object.entries(map).every(([k,v])=>String(+k)===k&&id(+k)&&check(v)));
 const okAction=a=>Array.isArray(a)&&a.length===9&&num(a[0],8)&&num(a[3]-1,120)&&a.every((v,i)=>i===0||i===3||str(v));
-return ids(x.plan)&&x.plan.length<=5&&x.custom.every(okAction)&&fields(x.edits,okAction)&&Object.entries(x.days).every(([s,d])=>dt(s)&&ids(d.ids)&&str(d.note)&&typeof d.lite==='boolean'&&fields(d.remarks,n=>obj(n)&&[n.text,n.next,n.result].every(str)&&(!n.result||["很满意","还不错","想改进"].includes(n.result)))&&fields(d.labels,a=>Array.isArray(a)&&a.length===3&&num(a[0],8)&&str(a[1])&&str(a[2]))&&obj(d.done)&&(!d.feel||(d.done[MOOD]&&obj(d.feel)&&[d.feel.word,d.feel.event,d.feel.next].every(str)&&d.feel.word.trim().length>0))&&Object.entries(d.done).every(([k,v])=>String(+k)===k&&d.ids.includes(+k)&&[1,2].includes(v)))&&Object.entries(x.reviews).every(([s,v])=>dt(s)&&str(v));
+return fitValid(x.fits)&&fields(x.removed,v=>v===1)&&ids(x.plan)&&x.plan.every(i=>!x.removed?.[i])&&x.plan.length<=5&&x.custom.every(okAction)&&fields(x.edits,okAction)&&Object.entries(x.days).every(([s,d])=>dt(s)&&ids(d.ids)&&str(d.note)&&typeof d.lite==='boolean'&&fields(d.remarks,n=>obj(n)&&[n.text,n.next,n.result].every(str)&&(!n.result||["很满意","还不错","想改进"].includes(n.result)))&&fields(d.labels,a=>Array.isArray(a)&&a.length===3&&num(a[0],8)&&str(a[1])&&str(a[2]))&&obj(d.done)&&(!d.feel||(d.done[MOOD]&&obj(d.feel)&&[d.feel.word,d.feel.event,d.feel.next].every(str)&&d.feel.word.trim().length>0))&&Object.entries(d.done).every(([k,v])=>String(+k)===k&&d.ids.includes(+k)&&[1,2].includes(v)))&&Object.entries(x.reviews).every(([s,v])=>dt(s)&&str(v));
 }
 try{let r=localStorage.getItem(KEY);if(r){let x=upgrade(JSON.parse(r));if(!valid(x))throw Error();db=x}}catch{writable=false;$('alert').textContent='未能读取本地数据，本次记录仅暂存。请在设置里导出备份。'}
 
@@ -169,11 +181,11 @@ const total=s=>seven(s).filter(active).length;
 function week(){return `<section class="card"><div class="spread"><h3>最近 7 天</h3><button class="text" onclick="go(2)">查看记录 ${ic('next')}</button></div>
 <div class="spread stats"><div><b>${total(today)}</b><span class="sub">天有行动</span></div><button class="badge" onclick="settings()">目标 ${db.goal} 天</button></div><div class="week">${seven().map(s=>`<button class="${s===today?'now':''} ${active(s)?'yes':''}" aria-label="${fmt(s)} 已做 ${count(s)} 项" onclick="past('${s}')">${s===today?'今天':'周'+wd[date(s).getDay()]}<span>${active(s)?ic('check'):+s.slice(-2)}</span></button>`).join('')}</div><div class="sub footline">${total(today)>=db.goal?'已达到目标。今天可以按自己的节奏来。':'每天做一件就算一次，间隔几天也能接着来。'}</div></section>`}
 function home(){
-const d=day(today),n=count(today),num=d.ids.length,first=d.ids.find(i=>!d.done[i]),lite=d.lite,dayNo=Math.max(1,1+diff(today,db.start)),returning=dayNo>2&&!active(shift(today,-1))&&!n;
-return `<section class="hero">${scene()}<div><div class="day row"><b>DAY ${pad(dayNo)}</b> ${fmt(today)}</div><h1>把自己重新养一遍</h1><p>${n===num?'今天的事做完了，剩下的时间留给自己。':n?'今天已经迈出一步，接下来量力而行。':returning?'欢迎回来。不用补昨天，今天做一件就好。':'慢慢来，今天为自己做一件小事就好。'}</p><button class="btn primary" onclick="${n===num?'go(2)':'detail('+first+',true)'}">${n===num?'看看成长记录':n?'继续下一项':'开始第一项'}${ic('arrow')}</button></div></section>
+const d=day(today),visible=d.ids.filter(i=>!removed(i)),n=visible.filter(i=>d.done[i]).length,num=visible.length,first=visible.find(i=>!d.done[i]),lite=d.lite,dayNo=Math.max(1,1+diff(today,db.start)),returning=dayNo>2&&!active(shift(today,-1))&&!n;
+return `<section class="hero">${scene()}<div><div class="day row"><b>DAY ${pad(dayNo)}</b> ${fmt(today)}</div><h1>把自己重新养一遍</h1><p>${!num?'今天想做什么？去行动库挑一件就好。':n===num?'今天的事做完了，剩下的时间留给自己。':n?'今天已经迈出一步，接下来量力而行。':returning?'欢迎回来。不用补昨天，今天做一件就好。':'慢慢来，今天为自己做一件小事就好。'}</p><button class="btn primary" onclick="${!num?'go(1)':n===num?'go(2)':'detail('+first+',true)'}">${!num?'选择行动':n===num?'看看成长记录':n?'继续下一项':'开始第一项'}${ic('arrow')}</button></div></section>
 <div class="layout home"><div class="stack left"><section class="card"><div class="spread"><h2>今日行动</h2><div class="switch">${['日常版','轻量版'].map((t,i)=>`<button class="${lite===!!i?'on':''}" aria-pressed="${lite===!!i}" onclick="mode(${!!i})">${t}</button>`).join('')}</div></div>
-<div class="spread info sub"><span>${lite?'任选一件，约 30 秒':(n===num?'今天已全部完成':'剩余共约 '+d.ids.reduce((sum,i)=>sum+(d.done[i]?0:action(i)[3]),0)+' 分钟')}</span><span class="mono">已完成 <strong>${n} / ${num}</strong></span></div><div class="track"><div style="width:${100*n/num}%"></div></div>
-${d.ids.map(i=>{let a=action(i),done=d.done[i];return `<div class="task ${done?'checked':''}"><button class="check" role="checkbox" aria-checked="${!!done}" aria-label="${esc(a[2])}" onclick="toggle(${i})" ${i===MOOD?'aria-haspopup="dialog"':''}>${ic('check')}</button>${tile(a[0])}<button class="content" onclick="detail(${i},true)"><span class="tag" style="color:${cats[a[0]][2]}">${cats[a[0]][0]}</span><h3>${esc(i===MOOD&&done?a[2]:(done?done===2:lite)?a[4]:a[2])}</h3><small>${esc(a[1])}　·　${i===MOOD&&done?"查看或修改":done===2?'轻量完成':done===1?'日常完成':lite?'约 30 秒':a[3]+' 分钟'}</small>${d.remarks?.[i]?'<span class="taskPreview">'+esc(brief(d.remarks[i]))+'</span>':''}</button><button class="writeBtn ${d.remarks?.[i]?"filled":""}" onclick="remark(${i})" aria-label="${esc(a[2])}的备注">${d.remarks?.[i]?"已记":"备注"}</button></div>`}).join('')}
+<div class="spread info sub"><span>${!num?'清单是空的，可以随时添加。':lite?'任选一件，约 30 秒':(n===num?'今天已全部完成':'剩余共约 '+visible.reduce((sum,i)=>sum+(d.done[i]?0:action(i)[3]),0)+' 分钟')}</span><span class="mono">已完成 <strong>${n} / ${num}</strong></span></div><div class="track"><div style="width:${num?100*n/num:0}%"></div></div>
+${visible.map(i=>{let a=action(i),done=d.done[i];return `<div class="task ${done?'checked':''}"><button class="check" role="checkbox" aria-checked="${!!done}" aria-label="${esc(a[2])}" onclick="toggle(${i})" ${i===MOOD?'aria-haspopup="dialog"':''}>${ic('check')}</button>${tile(a[0])}<button class="content" onclick="detail(${i},true)"><span class="tag" style="color:${cats[a[0]][2]}">${cats[a[0]][0]}</span><h3>${esc(i===MOOD&&done?a[2]:(done?done===2:lite)?a[4]:a[2])}</h3><small>${esc(a[1])}　·　${i===MOOD&&done?"查看或修改":done===2?'轻量完成':done===1?'日常完成':lite?'约 30 秒':a[3]+' 分钟'}</small>${d.remarks?.[i]?'<span class="taskPreview">'+esc(brief(d.remarks[i]))+'</span>':''}</button><button class="writeBtn ${d.remarks?.[i]?"filled":""}" onclick="remark(${i})" aria-label="${esc(a[2])}的备注">${d.remarks?.[i]?"已记":"备注"}</button></div>`}).join('')}
 <div class="spread under"><button class="text" onclick="editPlan()">${ic('settings')} 调整清单</button><button class="text" onclick="go(1)">去行动库 ${ic('arrow')}</button></div></section>
 <section class="card note"><div class="spread"><h3>今日随手记</h3><span id="noteStatus" class="sub">${d.note&&writable?'已保存到本机':'选填'}</span></div><textarea rows="2" maxlength="1800" aria-label="今日随手记" oninput="writeNote(this.value)" placeholder="今天哪一刻感觉不错？或者，明天先做什么？">${esc(d.note)}</textarea></section></div>
 <div class="stack right">${week()}<section class="card focus">${plant}<div class="spread"><span class="row eyebrow">${ic('leaf')} 本周重点</span><button class="text" onclick="chooseFocus()">更换</button></div><h2>${focusList[db.focus]}</h2><p>${focusTips[db.focus]}</p><button class="text" onclick="toCat(${db.focus})">看看具体做法 ${ic('arrow')}</button></section></div></div>`}
@@ -188,7 +200,7 @@ save();closeBox();render();flash(done?'已撤销这项记录':count(today)===1?'
 function once(i){let d=live();if(!d.ids.includes(i))d.ids.push(i);toggle(i)}
 function detail(i,fromHome=false){if(i===MOOD)return feelings();let a=action(i),d=day(today),lite=d.lite;
 modal(a[2],`<div class="row desc">${tile(a[0])}<div>${cats[a[0]][0]} · ${a[3]} 分钟<br><small>${esc(a[1])}</small></div></div>
-${actionTools(i)}${clockFace(i)}
+${actionTools(i)}${a[0]===3?wearShortcut():''}${clockFace(i)}
 ${lite?'<div class="tip"><b>现在只做这一步</b><br>'+esc(a[4])+'</div>':''}
 ${lite?'<details><summary>展开日常版步骤</summary>':''}
 <ol class="steps">${a.slice(5,8).filter(Boolean).map(t=>'<li><span>'+esc(t)+'</span></li>').join('')}</ol>
@@ -224,7 +236,7 @@ function paintTimer(){
 function clearTimer(){clearInterval(clockId);clockId=null;timer=null;$('timerDock').hidden=true}
 function tickClock(){
  if(!timer)return;
- if(!action(timer.id))return clearTimer();
+ if(!action(timer.id)||removed(timer.id))return clearTimer();
  if(timer.end){
   timer.ms=Math.max(0,timer.end-Date.now());
   if(!timer.ms){timer.end=0;clearInterval(clockId);clockId=null}
@@ -361,19 +373,131 @@ function feelingText(d){
 function chooseFocus(){modal('更换本周重点','<p class="desc">每次只关注一个方向。选好后会一直保留到你下次更换，不会自动增加任务。</p>'+focusList.map((t,c)=>`<button class="wide row item" onclick="setFocus(${c})">${tile(c)}${t}${db.focus===c?ic('check'):''}</button>`).join(''))}
 function setFocus(c){db.focus=c;save();closeBox();render()}
 function toCat(c){go(1);filter=c;render()}
+function removed(i){return db.removed?.[i]===1}
+function askDelete(i){
+ if(removed(i)||!action(i))return;
+ const scheduled=db.plan.includes(i);
+ modal('删除行动',`<div class="row desc">${tile(action(i)[0])}<b>${esc(action(i)[2])}</b></div>
+ <p class="desc">会从行动库${scheduled?'和每日清单':''}中移除。已完成的打卡、历次备注和穿搭数据都会保留。${timer?.id===i?'当前计时会停止。':''}</p>
+ <p class="sub">以后可以在行动库的「已删除」里恢复。</p><div class="row under"><button class="btn grow" onclick="closeBox()">取消</button><button class="btn grow removeNow" onclick="deleteAction(${i})">确认删除</button></div>`)
+}
+function deleteAction(i){
+ if(removed(i)||!action(i))return;
+ if(timer?.id===i)clearTimer();
+ (db.removed??={})[i]=1;db.plan=db.plan.filter(id=>id!==i);
+ const d=db.days[today];if(d&&!d.done[i])d.ids=d.ids.filter(id=>id!==i);
+ save();closeBox();render();flash('已移到「已删除」，可以恢复。')
+}
+function restoreAction(i){
+ if(!removed(i))return;
+ delete db.removed[i];save();render();flash('已恢复到行动库。需要每天做时，请再加入清单。')
+}
+function removedView(){
+ const items=Object.keys(db.removed||{}).map(Number);
+ return '<section class="card"><h3>已删除的行动</h3><p class="desc under">恢复后回到原来的分类。每日清单由你重新选择。</p>'+
+ (items.map(i=>`<div class="row item">${tile(action(i)[0])}<div class="grow"><b>${esc(action(i)[2])}</b><br><small>${cats[action(i)[0]][0]} · 备注 ${noteDays(i).length} 条</small></div><button class="btn" onclick="restoreAction(${i})">恢复</button></div>`).join('')||'<p class="sub under">这里还没有删除的行动。</p>')+'<button class="text under" onclick="toCat(-1)">返回全部行动</button></section>'
+}
 function library(){
-return `<div class="pagehead spread"><div><h1>行动库</h1><p class="sub">选 1–5 件每天做，或点「看步骤」只记一次。</p></div><button class="btn primary" onclick="customForm()">${ic('add')}自定义行动</button></div>
-<div class="filters row wrap">${['全部',...cats.map(c=>c[0])].map((t,i)=>`<button class="pill ${filter===i-1?'on':''}" onclick="toCat(${i-1})">${t}</button>`).join('')}</div>
-<div class="grid">${all().map((a,i)=>{if(filter!==-1&&filter!==a[0])return '';let has=db.plan.includes(i);return `<section class="card library"><div class="spread"><div class="row">${tile(a[0])}<small>${cats[a[0]][0]}</small></div><small>${a[3]} 分钟</small></div><h3>${esc(a[2])}</h3><p>${esc(a[1])}，${esc(a[4])}</p><div class="row wrap libtools"><button class="text" onclick="detail(${i})">看步骤</button><button class="text" onclick="editAction(${i})">编辑</button><button class="text" onclick="noteLog(${i})">备注${noteDays(i).length?' · '+noteDays(i).length:''}</button><button class="btn" onclick="${has?'editPlan()':'add('+i+')'}">${ic(has?'check':'add')}${has?'已在清单':'加入清单'}</button></div></section>`}).join('')}</div>`}
-function editPlan(){let d=day(today);modal('调整日常清单',`<p class="desc">选 1–5 件每天重复的小事。修改从今天起生效，过去的记录会保留。今天做过的动作换下后，仍会留在今天的记录里。</p>${db.plan.map((i,j)=>`<div class="row item">${tile(action(i)[0])}<span class="grow">${esc(action(i)[2])}</span>${j?ib('prev','moveUp('+j+')','向前移动'):''}${ib('x','removeItem('+i+')','移出日常清单',db.plan.length===1)}</div>`).join('')}<button class="btn wide under" onclick="go(1)">${ic('books')}从行动库添加或替换</button>`)}
+ const deleted=Object.keys(db.removed||{}).length;
+ let cards=all().map((a,i)=>{
+ if(removed(i)||(filter!==-1&&filter!==a[0]))return '';
+ let has=db.plan.includes(i);
+ return `<section class="card library"><div class="spread"><div class="row">${tile(a[0])}<small>${cats[a[0]][0]} · ${a[3]} 分钟</small></div><button class="discard" onclick="askDelete(${i})" aria-label="删除行动：${esc(a[2])}"><svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg>删除</button></div>
+ <h3>${esc(a[2])}</h3><p>${esc(a[1])}，${esc(a[4])}</p><div class="row wrap libtools"><button class="text" onclick="detail(${i})">看步骤</button><button class="text" onclick="editAction(${i})">编辑</button><button class="text" onclick="noteLog(${i})">备注${noteDays(i).length?' · '+noteDays(i).length:''}</button><button class="btn" onclick="${has?'editPlan()':'add('+i+')'}">${ic(has?'check':'add')}${has?'已在清单':'加入清单'}</button></div></section>`
+ }).join('');
+ return `<div class="pagehead spread"><div><h1>行动库</h1><p class="sub">选择日常行动，或只记今天一次。</p></div><button class="btn primary" onclick="customForm()">${ic('add')}自定义行动</button></div>
+ <div class="filters row wrap">${['全部',...cats.map(c=>c[0])].map((t,i)=>`<button class="pill ${filter===i-1?'on':''}" onclick="toCat(${i-1})">${t}</button>`).join('')}<button class="pill trash ${filter===-2?'on':''}" onclick="toCat(-2)">已删除${deleted?' · '+deleted:''}</button></div>
+ ${filter===-2?removedView():(filter===3?wardrobe():filter===-1?wearShortcut():'')+(cards?'<div class="grid">'+cards+'</div>':'<section class="card"><h3>这里暂时没有行动</h3><p class="desc under">可以添加自定义行动，或在「已删除」里找回。</p></section>')}`
+}
+function fitValid(map){
+ if(map===undefined)return true;
+ if(!map||typeof map!=='object'||Array.isArray(map))return false;
+ return Object.entries(map).every(([id,v])=>{
+ if(!/^(tee|pants|g[a-z0-9]{8,40})$/.test(id)||!v||!['top','bottom'].includes(v.kind))return false;
+ if((id==='tee'&&v.kind!=='top')||(id==='pants'&&v.kind!=='bottom'))return false;
+ const size=x=>x===null||(Number.isFinite(x)&&x>0&&x<=300);
+ return [v.title,v.label,v.note].every(x=>typeof x==='string'&&x.length<2000)&&v.title.trim()&&[v.low,v.high,v.a,v.b,v.c].every(size)&&
+ (v.high===null||(v.low!==null&&v.high>=v.low))
+ })
+}
+function fitName(k){return k==='top'?['衣长','肩宽','胸围','袖长']:['裤长','腰围','臀围','内长']}
+function fitLabel(v){
+ if(v?.low==null)return '待填写';
+ return v.low+(v.high!=null&&v.low!==v.high?'–'+v.high:'')+' cm'
+}
+function wearShortcut(){
+ return `<button class="wearJump spread" onclick="toCat(3)"><span class="row">${tile(3)}<span><b>我的穿搭数据</b><small>上衣衣长 · ${fitLabel(db.fits?.tee)}　裤长 · ${fitLabel(db.fits?.pants)}</small></span></span><span class="text">查看</span></button>`
+}
+function garmentPic(kind){
+ const upper=kind==='top';
+ return `<svg viewBox="0 0 104 96" width="89" height="84" aria-hidden="true" fill="none" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+ <g stroke="${upper?'#45718c':'#426b5b'}" fill="${upper?'#dcecf6':'#dbeae0'}">
+ ${upper?'<path d="M32 15q10 10 20 0l16 6 11 20-14 7-4-8v41H23V40l-4 8-14-7 11-20z"/><path fill="none" d="M29 17q13 15 26 0M23 76h38M8 37l13 6m42 0 13-6M23 40l-2-14m40 14 2-14"/>':'<path d="M21 10h44l7 75H49l-6-48-6 48H14z"/><path fill="none" d="M21 17h44M31 18q-2 8-11 11m35-11q2 8 11 11M43 17v20m4-20v11l-4 3M15 80h22m12 0h22"/>'}
+ </g><g stroke="#bb7141"><path d="M85 ${upper?15:10}h10M85 ${upper?81:85}h10M90 ${upper?15:10}V${upper?81:85}"/><path stroke-dasharray="1 5" stroke-width="4" d="M87 ${upper?21:16}V${upper?77:80}"/></g></svg>`
+}
+function garmentCard(id){
+ let v=db.fits?.[id],kind=v?.kind||(id==='tee'?'top':'bottom'),names=fitName(kind),title=v?.title||(kind==='top'?'T 恤':'长裤');
+ const extra=v?['a','b','c'].map((key,j)=>v[key]!==null?names[j+1]+' '+v[key]+' cm':'').filter(Boolean).join('　'):'';
+ return `<article class="garment ${kind}Fit"><div class="spread"><div class="grow"><h3>${esc(title)}</h3>
+ <small>${names[0]} · 成衣尺寸</small><div class="fitValue">${fitLabel(v)}</div></div>${garmentPic(kind)}</div>
+ ${v?.label?'<p><b>'+esc(v.label)+'</b></p>':''}${extra?'<p>'+extra+'</p>':''}
+ ${v?.note?'<p class="fitNote">'+esc(v.note)+'</p>':''}
+ <div class="spread"><button class="text" onclick="fitForm('${id}','${kind}')">${v?'编辑':'填写'}${names[0]}与尺码</button>
+ ${v?`<button class="discard" onclick="askClearFit('${id}')">${id.startsWith('g')?'删除这款':'清空'}</button>`:''}</div></article>`
+}
+function wardrobe(){
+ return `<section class="card wardrobe"><div class="spread wrap"><h2>我的穿搭数据</h2><button class="btn" onclick="chooseFit()">${ic('add')}添加款式</button></div>
+ <p class="desc">量一件穿得舒服的衣服，记下喜欢的长度或范围。不同版型可以分开存。</p>
+ <div class="fitGrid">${['tee','pants',...Object.keys(db.fits||{}).filter(k=>k.startsWith('g'))].map(garmentCard).join('')}</div>
+ <details><summary>怎么量才方便下次对照？</summary>
+ <p class="desc">把衣服自然铺平。衣长从靠近领口的肩部高点量到下摆，裤长沿侧缝从裤腰上沿量到裤脚，内长从裆部量到裤脚。胸围、腰围、臀围填整圈数值，平铺量单面宽度时记得乘二。</p>
+ <p class="desc">买衣服时先看商家的尺码图，确认量法一致。裤子可以顺手记下搭配的鞋和裤脚落点。</p></details></section><h2 class="fitHeading">穿搭行动</h2>`
+}
+function chooseFit(){
+ modal('添加款式','<p class="desc">给不同的版型单独留一张尺码卡。原来的数据会保留。</p><div class="row wrap"><button class="btn grow" onclick="fitForm(null,\'top\')">上衣</button><button class="btn grow" onclick="fitForm(null,\'bottom\')">裤子</button></div>')
+}
+function fitForm(id,kind){
+ const v=db.fits?.[id],isTop=kind==='top',names=fitName(kind);
+ const title=v?.title||(id==='tee'?'T 恤':id==='pants'?'长裤':'');
+ const entry=(key,name,ph='选填')=>`<label class="field">${name}<input type="number" inputmode="decimal" min="0.1" max="300" step="0.1" name="${key}" placeholder="${ph}" value="${v?.[key]??''}"></label>`;
+ modal((v?'编辑':'填写')+(isTop?'上衣':'裤子')+'数据',`<form class="fitForm" onsubmit="saveFit(event,${id?"'"+id+"'":"null"},'${kind}')">
+ <label class="field">款式名称<input name="title" required maxlength="40" placeholder="${isTop?'如，宽松短袖':'如，直筒牛仔裤'}" value="${esc(title)}"></label>
+ <div class="fitLengths"><b>喜欢的${names[0]} · 厘米</b><div class="row">${entry('low',names[0]+'或最短值',isTop?'如 60':'如 90')}${entry('high','最长值','可留空')}</div><small>只记一个长度，填左边就好。支持小数。</small></div>
+ <div class="row fitExtras">${entry('a',names[1])}${entry('b',names[2])}${entry('c',names[3])}</div>
+ <div class="sub">以上均为成衣尺寸，单位 cm，围度填整圈。</div>
+ <label class="field">品牌与尺码 · 选填<input name="label" maxlength="80" value="${esc(v?.label)}" placeholder="品牌、货号、尺码"></label>
+ <label class="field">试穿感受 · 选填<textarea name="note" maxlength="600" rows="3" placeholder="${isTop?'下摆落在哪里？抬手时合适吗？':'搭配哪双鞋？裤脚要不要改短？'}">${esc(v?.note)}</textarea></label>
+ <p id="fitError" class="danger" role="alert"></p>
+ <div class="editorBar"><button type="button" class="text" onclick="closeBox()">取消</button><button type="submit" class="btn primary">保存穿搭数据</button></div></form>`)
+}
+function saveFit(e,id,kind){
+ e.preventDefault();
+ let f=new FormData(e.target),str=k=>String(f.get(k)??'').trim(),cm=k=>str(k)?Number(str(k)):null;
+ let v={kind,title:str('title'),label:str('label'),note:str('note'),low:cm('low'),high:cm('high'),a:cm('a'),b:cm('b'),c:cm('c')};
+ const error=t=>$('fitError').textContent=t;
+ if(!v.title)return error('给这款衣服起个名字。');
+ if(v.high!==null&&v.low===null){v.low=v.high;v.high=null}
+ if(v.high!==null&&v.low>v.high)return error('最长值不能小于最短值，请检查一下。');
+ if([v.low,v.a,v.b,v.c].every(x=>x===null)&&!v.note&&!v.label)return error('请至少记下一项尺寸、尺码或试穿感受。');
+ const key=id||'g'+Date.now().toString(36)+Math.random().toString(36).slice(2,10);
+ if(!fitValid({[key]:v}))return error('尺寸请填写大于 0 且不超过 300 的厘米数。');
+ (db.fits??={})[key]=v;save();closeBox();render();flash(writable?'穿搭数据已保存。':'本次仅暂存，请导出备份。')
+}
+function askClearFit(id){
+ let v=db.fits?.[id];if(!v)return;
+ modal('移除穿搭数据',`<p class="desc">移除「${esc(v.title)}」的尺寸、尺码和试穿感受？其他款式和打卡记录不受影响。此操作无法在「已删除」中恢复。</p><div class="row"><button class="btn grow" onclick="closeBox()">取消</button><button class="btn grow removeNow" onclick="clearFit('${id}')">确认移除</button></div>`)
+}
+function clearFit(id){delete db.fits[id];save();closeBox();render();flash('已移除这款数据。')}
+function editPlan(){let d=day(today);modal('调整日常清单',`<p class="desc">选 1–5 件每天重复的小事。修改从今天起生效，过去的记录会保留。今天做过的动作换下后，仍会留在今天的记录里。</p>${db.plan.map((i,j)=>`<div class="row item">${tile(action(i)[0])}<span class="grow">${esc(action(i)[2])}</span>${j?ib('prev','moveUp('+j+')','向前移动'):''}${ib('x','removeItem('+i+')','移出日常清单',false)}</div>`).join('')}<button class="btn wide under" onclick="go(1)">${ic('books')}从行动库添加或替换</button>`)}
 function syncPlan(){let d=live();d.ids=[...db.plan,...d.ids.filter(i=>d.done[i]&&!db.plan.includes(i))];save();render()}
-function removeItem(i){if(db.plan.length===1)return;live();db.plan=db.plan.filter(j=>i!==j);syncPlan();editPlan()}
+function removeItem(i){live();db.plan=db.plan.filter(j=>i!==j);syncPlan();editPlan()}
 function moveUp(j){let p=db.plan;[p[j],p[j-1]]=[p[j-1],p[j]];syncPlan();editPlan()}
 function add(i){
+if(removed(i))return flash('请先到「已删除」中恢复这个行动。');
 if(db.plan.includes(i))return editPlan();
 if(db.plan.length<5)return change(i,-1);
 modal('想换下哪一项？','<div class="desc">你的清单已有五项。换入「'+esc(action(i)[2])+'」后，每天重复。已完成的记录会保留。</div>'+db.plan.map(j=>`<button class="wide item row" onclick="change(${i},${j})">${tile(action(j)[0])}<span class="grow" style="text-align:left">${esc(action(j)[2])}</span><span class="text">替换</span></button>`).join(''))}
-function change(i,j){live();if(j<0)db.plan.push(i);else db.plan[db.plan.indexOf(j)]=i;syncPlan();go(0);flash('日常清单已更新')}
+function change(i,j){if(removed(i))return;live();if(j<0)db.plan.push(i);else db.plan[db.plan.indexOf(j)]=i;syncPlan();go(0);flash('日常清单已更新')}
 function customForm(){editAction(-1)}
 function editAction(i,back=false){
  const fresh=i===-1,a=fresh?[filter<0?0:filter,'','',3,'','','','','']:action(i);
@@ -413,7 +537,7 @@ function applyEdit(i,a,back){
  }
  if(a)(db.edits??={})[i]=a;else delete db.edits[i];
  if(timer?.id===i&&old[3]!==action(i)[3])clearTimer();
- if(page===1&&filter!==-1)filter=action(i)[0];
+ if(page===1&&filter>=0)filter=action(i)[0];
  save();render();if(back)detail(i,true);else closeBox();flash('已更新「'+action(i)[2]+'」')
 }
 
@@ -427,7 +551,7 @@ return `<div class="pagehead"><h1>成长记录</h1><p class="muted">从 ${db.sta
 <div class="stack"><section class="card"><h3>这周的回顾</h3><p class="desc under">${short(monday)} — ${short(shift(monday,6))}</p><p class="desc">哪件事最容易坚持？下周想把哪一步变得更简单？</p><textarea rows="4" maxlength="1800" aria-label="这周的回顾" class="under" placeholder="我想保留……&#10;我准备把……改成……" oninput="review('${monday}',this.value)">${esc(db.reviews[monday])}</textarea><div class="spread under"><small id="reviewStatus">${writable?'自动保存':'仅本次暂存'}</small><button class="text" onclick="editPlan()">调整清单 ${ic('arrow')}</button></div>${prev.length?'<details class="footline"><summary>以前的回顾</summary>'+prev.map(s=>'<p class="sub under">'+s+' 那周</p><div class="journal">'+esc(db.reviews[s])+'</div>').join('')+'</details>':''}</section>
 <section class="card"><h3>最近 7 天的行动</h3>${cats.map((a,c)=>freq(c)?`<div class="row item">${tile(c)}<span class="grow">${a[0]}</span><b>${freq(c)} 天</b></div>`:'').join('')||'<p class="desc under">从最容易的一件开始，做过的方向会显示在这里。</p>'}</section></div></div>`}
 function review(s,v){db.reviews[s]=v;save();$('reviewStatus').textContent=writable?'已保存到本机':'仅本次暂存'}
-function settings(){modal('设置与备份',`<div class="row desc"><button class="text" onclick="cloudPanel()">手机与电脑同步 · ${esc(cloudState)}</button></div><div class="footline"><label class="spread"><b>近 7 天的行动目标</b><select style="width:92px" onchange="db.goal=+this.value;save();render()">${Array.from({length:7},(_,i)=>'<option value="'+(i+1)+'" '+(db.goal===i+1?'selected':'')+'>'+(i+1)+' 天</option>').join('')}</select></label><p class="desc">一天做任意一项就算一天，轻量版也算。中断后从今天接着做，之前的记录都会保留。</p></div><div class="footline"><h3>我的数据</h3><p class="desc">默认保存在当前浏览器。开启同步后，行动设置、打卡、备注、情绪日记和回顾会加密写入私有仓库，旧版本会留在提交历史。桌面离线版可以先导出，再在这里导入。备份是明文文件，请妥善保存。</p><div class="row"><button class="btn primary grow" onclick="backup()">导出备份</button><button class="btn grow" onclick="$('upload').click()">导入备份</button></div><p id="importError" class="danger"></p></div>
+function settings(){modal('设置与备份',`<div class="row desc"><button class="text" onclick="cloudPanel()">手机与电脑同步 · ${esc(cloudState)}</button></div><div class="footline"><label class="spread"><b>近 7 天的行动目标</b><select style="width:92px" onchange="db.goal=+this.value;save();render()">${Array.from({length:7},(_,i)=>'<option value="'+(i+1)+'" '+(db.goal===i+1?'selected':'')+'>'+(i+1)+' 天</option>').join('')}</select></label><p class="desc">一天做任意一项就算一天，轻量版也算。中断后从今天接着做，之前的记录都会保留。</p></div><div class="footline"><h3>我的数据</h3><p class="desc">默认保存在当前浏览器。开启同步后，穿搭数据、行动设置、打卡、备注、情绪日记和回顾会加密写入私有仓库，旧版本会留在提交历史。桌面离线版可以先导出，再在这里导入。备份是明文文件，请妥善保存。</p><div class="row"><button class="btn primary grow" onclick="backup()">导出备份</button><button class="btn grow" onclick="$('upload').click()">导入备份</button></div><p id="importError" class="danger"></p></div>
 <details class="footline"><summary>关于体态和护理</summary><p class="desc">动作以舒适为准。身体不适时先停止，按医生建议就诊。</p><p class="sub"><a target="_blank" rel="noreferrer" href="https://www.cuh.nhs.uk/patient-information/seating-and-ergonomics/">剑桥大学医院 · 桌椅与坐姿</a>　<a target="_blank" rel="noreferrer" href="https://www.aad.org/public/everyday-care/skin-care-basics/care/face-washing-101">美国皮肤科学会 · 洗脸</a></p></details>`)}
 function backup(){let a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.href=url;a.download='成长记录-'+today+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)}
 let pending;
@@ -533,7 +657,8 @@ function mergeState(ancestor,mine,theirs,force=''){
   problems.push(where);return force==='remote'?right:left
  }
  let result={start,v:2};
- for(let k of ['plan','goal','custom','focus','days','reviews','edits'])result[k]=join(baseData[k],mine[k],theirs[k],k);
+ for(let k of ['plan','goal','custom','focus','days','reviews','edits','removed','fits'])result[k]=join(baseData[k],mine[k],theirs[k],k);
+ if(result.removed&&Array.isArray(result.plan))result.plan=result.plan.filter(i=>!result.removed[i]);
  if(problems.includes('custom')||!valid(result))return {problems:['全部记录（清单结构不同）'],result:force==='remote'?theirs:mine};
  return {problems,result:copy(result)}
 }
@@ -582,7 +707,7 @@ async function sync(force='',seenSha){
 }
 function showConflict(){
  if(!conflict)return;
- let fields=conflict.problems.map(s=>s.replace('days.','').replace('reviews.','每周回顾 ').replace('.note',' 随手记').replace('.feel',' 情绪').replace('.done.',' 行动编号 ').replace('.remarks.',' 备注编号 ').replace('edits.','行动设置编号 ')).slice(0,4).join('、');
+ let fields=conflict.problems.map(s=>s.replace('days.','').replace('reviews.','每周回顾 ').replace('.note',' 随手记').replace('.feel',' 情绪').replace('.done.',' 行动编号 ').replace('.remarks.',' 备注编号 ').replace('edits.','行动设置编号 ').replace('fits.tee','上衣尺码').replace('fits.pants','裤子尺码').replace('fits.','穿搭款式 ').replace('removed.','删除的行动 ')).slice(0,4).join('、');
  modal('两边都有改动','<p class="desc">冲突位置　'+esc(fields)+'</p><p class="desc">选择要保留的一边。没有冲突的记录会自动合并。若清单结构不同，选择将应用于整份记录。</p><button class="text" onclick="backup()">先导出本机备份</button><div class="row wrap under"><button class="btn grow" onclick="resolveChoice(1)">保留本机</button><button class="btn primary grow" onclick="resolveChoice(2)">保留云端</button></div>')
 }
 function resolveChoice(i){let seen=conflict.sha;conflict=null;closeBox();sync(i===1?'mine':'remote',seen)}
