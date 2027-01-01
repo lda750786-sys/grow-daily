@@ -22,8 +22,16 @@ dialog{margin:auto;color:inherit;border:none;border-radius:22px;padding:0;width:
 #picks .on,.moodlog{background:#edf3df;color:#43602d}#picks .on{border-color:#78975b}
 .field small{float:right;font-weight:400}
 #cloud{font-weight:600;font-size:14px;background:var(--lt);color:var(--g);border-radius:22px;padding:8px 13px;gap:6px;white-space:nowrap}#cloud.warn{background:#fff0da;color:#924713}.inner{gap:4px}body{font-size:16px}input,textarea,select{font-size:16px}.modal .field input{font-size:16px}@media(max-width:540px){#cloud{font-size:13px;padding:7px 10px}.me{gap:5px}.brand{font-size:18px}.inner{grid-template-columns:1fr auto}.modal{padding:17px}}@media(max-width:350px){#cloud svg{display:none}.brand svg{width:26px}#cloud{padding:6px}}
+
+#timerDock[hidden]{display:none}#timerDock{position:fixed;bottom:max(18px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(92vw,420px);padding:8px 12px 8px 16px;background:#174f42;color:white;box-shadow:0 6px 20px #16312f29;z-index:12;border-radius:18px}body:has(#timerDock:not([hidden])){padding-bottom:82px}
+#timerDock button,#timerDock button:hover{color:white;font-size:14px;padding:6px 2px}#timerDock b{flex:none;font-size:17px;font-variant-numeric:tabular-nums}#timerName,.taskPreview{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
+.taskPreview{font-size:13px;margin-top:6px;color:var(--g);font-weight:500}.task .writeBtn{background:#f2f6f2;color:var(--g);padding:8px 10px;font-weight:600;font-size:14px;border-radius:10px;flex:none}.writeBtn.filled{background:#e2f1e7}.library p,.modal h2,.item .grow,.memoEntry,.lastTry,.library .text,.modal .desc{overflow-wrap:anywhere}
+.library .libtools{gap:14px}.library .libtools .text,.quickTools .text{min-height:35px}.library .libtools .btn{margin-left:auto;padding:8px 11px}.library p{margin-top:-6px}
+.minutes{background:#eef5ee;border-radius:15px;padding:15px;margin:16px 0}.minutes input{width:77px;padding:6px 10px}.minutes .row,.rating{gap:7px;margin:12px 0}.minutes .pill{padding:7px 12px}.minutes small{color:#496c60}.editorBar{position:sticky;bottom:-1px;margin-top:12px;display:flex;justify-content:space-between;align-items:center;padding:12px 0 4px;background:white;border-top:1px solid var(--line)}
+.quickTools{padding:4px 0;border-top:1px solid var(--line)}.otherTime{margin-top:12px;color:var(--g);font-weight:500}.memoBtn{margin-top:14px;background:white;border:1px solid #bfd9ce}.memoEntry,.lastTry{background:#f1f6f1;font-size:14px;white-space:pre-wrap;border-radius:14px;margin-top:12px;padding:13px 16px}.memoEntry .row,.memoEntry p{margin-top:8px}.memoEntry strong,.lastTry b{font-size:13px;color:#28624b}.outcome{background:white;color:#42674d;padding:2px 9px;font-weight:600;border-radius:8px;font-size:13px}.rating .pill{flex:1;padding:9px 7px}.stand .btn{padding:10px 13px}
+@media(max-width:490px){.task .writeBtn{padding:8px;font-size:13px}.task small{display:block}.task{gap:8px}.library .libtools{gap:11px}.stand strong{font-size:31px}.memoEntry{padding:12px}.modal .field input,.modal .field textarea{font-size:16px}.modal .spread{gap:7px}.stand{padding:13px}.modal .item{align-items:flex-start}}
 </style></head><body>
-<header><div class="inner"><button class="brand" onclick="go(0)"><svg viewBox="0 0 42 40" aria-hidden="true"><circle cx="30" cy="9" r="5.5" fill="#efa15a"/><path d="M1 31 15 7q2-3 4 0l8 14-6 3-4-8-9 15Z" fill="#1a6650"/><path d="M11 33Q20 17 34 16l7 15q-18-6-30 2" fill="#6a9e74"/><path d="M6 36q16-12 35-3Q19 31 6 36" fill="#1a6650"/></svg>慢慢长大</button><nav id="nav"></nav><div class="me row"><button class="icon" id="settings" aria-label="设置与备份" onclick="settings()"></button><button id="cloud" onclick="cloudPanel()" aria-label="设备同步" class="row"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 19a5 5 0 0 1-1-9.9A7 7 0 0 1 18.7 9a5 5 0 0 1-.7 10H6Z"/><path d="M9 13l2 2 4-4"/></svg><span id="cloudText" aria-live="polite">本机记录</span></button></div></div></header><div id="alert" role="alert"></div><main id="main"></main><dialog id="box" aria-labelledby="heading"></dialog><div id="msg" class="msg" role="status"></div><input id="upload" type="file" accept=".json,application/json" hidden>
+<header><div class="inner"><button class="brand" onclick="go(0)"><svg viewBox="0 0 42 40" aria-hidden="true"><circle cx="30" cy="9" r="5.5" fill="#efa15a"/><path d="M1 31 15 7q2-3 4 0l8 14-6 3-4-8-9 15Z" fill="#1a6650"/><path d="M11 33Q20 17 34 16l7 15q-18-6-30 2" fill="#6a9e74"/><path d="M6 36q16-12 35-3Q19 31 6 36" fill="#1a6650"/></svg>慢慢长大</button><nav id="nav"></nav><div class="me row"><button class="icon" id="settings" aria-label="设置与备份" onclick="settings()"></button><button id="cloud" onclick="cloudPanel()" aria-label="设备同步" class="row"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 19a5 5 0 0 1-1-9.9A7 7 0 0 1 18.7 9a5 5 0 0 1-.7 10H6Z"/><path d="M9 13l2 2 4-4"/></svg><span id="cloudText" aria-live="polite">本机记录</span></button></div></div></header><div id="alert" role="alert"></div><main id="main"></main><aside id="timerDock" class="spread" hidden><button class="spread grow" onclick="if(timer)detail(timer.id,true)" aria-label="打开计时中的行动"><span class="grow" id="timerName"></span><b id="timerLeft"></b></button><button onclick="clearTimer()" aria-label="停止计时">结束</button></aside><dialog id="box" aria-labelledby="heading"></dialog><div id="msg" class="msg" role="status"></div><input id="upload" type="file" accept=".json,application/json" hidden>
 <script>
 'use strict';
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -118,7 +126,7 @@ const base=[
 ];
 const WALL=24,MOOD=25;
 base.push(
-[1,'下午离开书桌时','靠墙站立',1,'靠墙站立 30 秒，放松肩膀。','选一面空墙，背向墙站稳，脚跟离墙一小步。','双脚平放，膝盖放松。上背轻靠墙，双肩自然下垂，平视前方。','自然呼吸，站到舒服的时长就离开墙面。头和腰都不用硬贴墙。','不舒服时可以跳过。若有疼痛、麻木或头晕，立即停止。'],
+[1,'下午离开书桌时','靠墙站立',5,'靠墙站立 30 秒，放松肩膀。','选一面空墙，背向墙站稳，脚跟离墙一小步。','双脚平放，膝盖放松。上背轻靠墙，双肩自然下垂，平视前方。','自然呼吸，站到舒服的时长就离开墙面。头和腰都不用硬贴墙。','不舒服时可以跳过。若有疼痛、麻木或头晕，立即停止。'],
 [7,'睡前放下手机时','情绪颗粒度练习',2,'选一个词，说清今天的感受。','回想今天最强烈的感受。','找到一个贴切的词。','记下触发它的具体事件。','想不出原因也没关系。']);
 function upgrade(x){
  if(x?.v!==1)return x;
@@ -133,18 +141,20 @@ function upgrade(x){
 }
 const KEY='daily.web.v3',pad=n=>String(n).padStart(2,'0'),ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),date=s=>new Date(s+'T12:00:00'),shift=(s,n)=>{let d=date(s);d.setDate(d.getDate()+n);return ymd(d)},diff=(a,b)=>Math.round((date(a)-date(b))/86400000),wd='日一二三四五六',short=s=>(+s.slice(5,7))+'月'+(+s.slice(-2))+'日',fmt=s=>short(s)+' · 周'+wd[date(s).getDay()];
 let today=ymd(new Date()),page=0,filter=-1,month=today.slice(0,7),db={v:2,start:today,plan:[0,1,WALL,2,MOOD],goal:4,days:{},custom:[],reviews:{},focus:0},writable=true,tm;
-const action=i=>i<base.length?base[i]:db.custom[i-base.length],all=()=>base.concat(db.custom),day=s=>db.days[s]||{ids:db.plan.slice(),done:{},note:'',lite:false},live=()=>db.days[today]??=day(today),count=s=>Object.keys(day(s).done).length,seven=(s=today)=>Array.from({length:7},(_,i)=>shift(s,i-6)),active=s=>count(s)>0;
+const action=i=>db.edits?.[i]??(i<base.length?base[i]:db.custom[i-base.length]),all=()=>Array.from({length:base.length+db.custom.length},(_,i)=>action(i)),day=s=>db.days[s]||{ids:db.plan.slice(),done:{},note:'',lite:false},live=()=>db.days[today]??=day(today),count=s=>Object.keys(day(s).done).length,seven=(s=today)=>Array.from({length:7},(_,i)=>shift(s,i-6)),active=s=>count(s)>0;
 function valid(x){
 const str=s=>typeof s==='string'&&s.length<5000,dt=s=>/^\d{4}-\d\d-\d\d$/.test(s)&&ymd(date(s))===s, obj=o=>o&&typeof o==='object'&&!Array.isArray(o),num=(n,k)=>Number.isInteger(n)&&n>=0&&n<k;
 if(!obj(x)||x.v!==2||!dt(x.start)||!Array.isArray(x.custom)||!num(x.focus,8)||!num(x.goal-1,7)||!obj(x.days)||!obj(x.reviews))return false;
 const id=n=>num(n,base.length+x.custom.length),ids=a=>Array.isArray(a)&&a.length>0&&new Set(a).size===a.length&&a.every(id);
-return ids(x.plan)&&x.plan.length<=5&&x.custom.every(a=>Array.isArray(a)&&a.length===9&&num(a[0],8)&&num(a[3]-1,120)&&a.every((v,i)=>i===0||i===3||str(v)))&&Object.entries(x.days).every(([s,d])=>dt(s)&&ids(d.ids)&&str(d.note)&&typeof d.lite==='boolean'&&obj(d.done)&&(!d.feel||(d.done[MOOD]&&obj(d.feel)&&[d.feel.word,d.feel.event,d.feel.next].every(str)&&d.feel.word.trim().length>0))&&Object.entries(d.done).every(([k,v])=>String(+k)===k&&d.ids.includes(+k)&&[1,2].includes(v)))&&Object.entries(x.reviews).every(([s,v])=>dt(s)&&str(v));
+const fields=(map,check)=>map===undefined||(obj(map)&&Object.entries(map).every(([k,v])=>String(+k)===k&&id(+k)&&check(v)));
+const okAction=a=>Array.isArray(a)&&a.length===9&&num(a[0],8)&&num(a[3]-1,120)&&a.every((v,i)=>i===0||i===3||str(v));
+return ids(x.plan)&&x.plan.length<=5&&x.custom.every(okAction)&&fields(x.edits,okAction)&&Object.entries(x.days).every(([s,d])=>dt(s)&&ids(d.ids)&&str(d.note)&&typeof d.lite==='boolean'&&fields(d.remarks,n=>obj(n)&&[n.text,n.next,n.result].every(str)&&(!n.result||["很满意","还不错","想改进"].includes(n.result)))&&fields(d.labels,a=>Array.isArray(a)&&a.length===3&&num(a[0],8)&&str(a[1])&&str(a[2]))&&obj(d.done)&&(!d.feel||(d.done[MOOD]&&obj(d.feel)&&[d.feel.word,d.feel.event,d.feel.next].every(str)&&d.feel.word.trim().length>0))&&Object.entries(d.done).every(([k,v])=>String(+k)===k&&d.ids.includes(+k)&&[1,2].includes(v)))&&Object.entries(x.reviews).every(([s,v])=>dt(s)&&str(v));
 }
 try{let r=localStorage.getItem(KEY);if(r){let x=upgrade(JSON.parse(r));if(!valid(x))throw Error();db=x}}catch{writable=false;$('alert').textContent='未能读取本地数据，本次记录仅暂存。请在设置里导出备份。'}
 
 function flash(s){$('msg').textContent=s;clearTimeout(tm);tm=setTimeout(()=>$('msg').textContent='',2450)}
 const box=$('box'),closeBox=()=>box.close(),tile=c=>'<span class="tile" style="--c:'+cats[c][2]+';--t:'+cats[c][3]+'">'+ic(cats[c][1])+'</span>';
-function modal(title,html){stopClock();box.innerHTML='<div class="modal"><div class="spread"><h2 id="heading">'+esc(title)+'</h2>'+ib('x','closeBox()','关闭')+'</div>'+html+'</div>';if(!box.open)box.showModal();box.scrollTop=0}
+function modal(title,html){$("timerDock").hidden=true;box.innerHTML='<div class="modal"><div class="spread"><h2 id="heading">'+esc(title)+'</h2>'+ib('x','closeBox()','关闭')+'</div>'+html+'</div>';if(!box.open)box.showModal();box.scrollTop=0}
 box.addEventListener('click',e=>{if(e.target===box)closeBox()});
 const focusList=['找到好打理的露额发型','让书桌坐起来更舒服','晚上按时合电脑','搭出一套利落的衣服','固定一个清洁步骤','给三餐留时间','让开口说英语更自然','给自己留一点空白'];
 const focusTips=['试试自然侧分，晚上看一眼哪边先塌。每天只改一个细节。','双脚有支撑，键盘拉近一点。写完一段，就换个姿势。','先定收工时间，再安排今晚能做完的事。','拿同一条裤子，试两种衣长。选自己更自在的那套。','把常用的护理用品放到刷牙时顺手就能拿到的位置。','提前看课表，为最容易挤掉的那一餐留个空档。','听完一条新闻就复述一句。周末再听一次自己的录音。','每天给自己一点不用交作业、也不用证明什么的时间。'];
@@ -163,7 +173,7 @@ const d=day(today),n=count(today),num=d.ids.length,first=d.ids.find(i=>!d.done[i
 return `<section class="hero">${scene()}<div><div class="day row"><b>DAY ${pad(dayNo)}</b> ${fmt(today)}</div><h1>把自己重新养一遍</h1><p>${n===num?'今天的事做完了，剩下的时间留给自己。':n?'今天已经迈出一步，接下来量力而行。':returning?'欢迎回来。不用补昨天，今天做一件就好。':'慢慢来，今天为自己做一件小事就好。'}</p><button class="btn primary" onclick="${n===num?'go(2)':'detail('+first+',true)'}">${n===num?'看看成长记录':n?'继续下一项':'开始第一项'}${ic('arrow')}</button></div></section>
 <div class="layout home"><div class="stack left"><section class="card"><div class="spread"><h2>今日行动</h2><div class="switch">${['日常版','轻量版'].map((t,i)=>`<button class="${lite===!!i?'on':''}" aria-pressed="${lite===!!i}" onclick="mode(${!!i})">${t}</button>`).join('')}</div></div>
 <div class="spread info sub"><span>${lite?'任选一件，约 30 秒':(n===num?'今天已全部完成':'剩余共约 '+d.ids.reduce((sum,i)=>sum+(d.done[i]?0:action(i)[3]),0)+' 分钟')}</span><span class="mono">已完成 <strong>${n} / ${num}</strong></span></div><div class="track"><div style="width:${100*n/num}%"></div></div>
-${d.ids.map(i=>{let a=action(i),done=d.done[i];return `<div class="task ${done?'checked':''}"><button class="check" role="checkbox" aria-checked="${!!done}" aria-label="${esc(a[2])}" onclick="toggle(${i})" ${i===MOOD?'aria-haspopup="dialog"':''}>${ic('check')}</button>${tile(a[0])}<button class="content" onclick="detail(${i},true)"><span class="tag" style="color:${cats[a[0]][2]}">${cats[a[0]][0]}</span><h3>${esc(i===MOOD&&done?a[2]:(done?done===2:lite)?a[4]:a[2])}</h3><small>${esc(a[1])}　·　${i===MOOD&&done?"查看或修改":done===2?'轻量完成':done===1?'日常完成':lite?'约 30 秒':a[3]+' 分钟'}</small></button>${ib('next','detail('+i+',true)','查看步骤')}</div>`}).join('')}
+${d.ids.map(i=>{let a=action(i),done=d.done[i];return `<div class="task ${done?'checked':''}"><button class="check" role="checkbox" aria-checked="${!!done}" aria-label="${esc(a[2])}" onclick="toggle(${i})" ${i===MOOD?'aria-haspopup="dialog"':''}>${ic('check')}</button>${tile(a[0])}<button class="content" onclick="detail(${i},true)"><span class="tag" style="color:${cats[a[0]][2]}">${cats[a[0]][0]}</span><h3>${esc(i===MOOD&&done?a[2]:(done?done===2:lite)?a[4]:a[2])}</h3><small>${esc(a[1])}　·　${i===MOOD&&done?"查看或修改":done===2?'轻量完成':done===1?'日常完成':lite?'约 30 秒':a[3]+' 分钟'}</small>${d.remarks?.[i]?'<span class="taskPreview">'+esc(brief(d.remarks[i]))+'</span>':''}</button><button class="writeBtn ${d.remarks?.[i]?"filled":""}" onclick="remark(${i})" aria-label="${esc(a[2])}的备注">${d.remarks?.[i]?"已记":"备注"}</button></div>`}).join('')}
 <div class="spread under"><button class="text" onclick="editPlan()">${ic('settings')} 调整清单</button><button class="text" onclick="go(1)">去行动库 ${ic('arrow')}</button></div></section>
 <section class="card note"><div class="spread"><h3>今日随手记</h3><span id="noteStatus" class="sub">${d.note&&writable?'已保存到本机':'选填'}</span></div><textarea rows="2" maxlength="1800" aria-label="今日随手记" oninput="writeNote(this.value)" placeholder="今天哪一刻感觉不错？或者，明天先做什么？">${esc(d.note)}</textarea></section></div>
 <div class="stack right">${week()}<section class="card focus">${plant}<div class="spread"><span class="row eyebrow">${ic('leaf')} 本周重点</span><button class="text" onclick="chooseFocus()">更换</button></div><h2>${focusList[db.focus]}</h2><p>${focusTips[db.focus]}</p><button class="text" onclick="toCat(${db.focus})">看看具体做法 ${ic('arrow')}</button></section></div></div>`}
@@ -171,41 +181,130 @@ function writeNote(v){live().note=v;save();$('noteStatus').textContent=writable?
 function mode(v){live().lite=v;save();render()}
 function toggle(i){
 let d=live();if(!d.ids.includes(i))return;
-let done=d.done[i];if(i===MOOD)return feelings();if(done)delete d.done[i];else d.done[i]=d.lite?2:1;
+let done=d.done[i];if(i===MOOD)return feelings();if(timer?.id===i)clearTimer();if(done)delete d.done[i];else d.done[i]=d.lite?2:1;
 if(done&&!db.plan.includes(i)) d.ids=d.ids.filter(j=>j!==i);
 save();closeBox();render();flash(done?'已撤销这项记录':count(today)===1?'今天已经算数了。':count(today)===d.ids.length?'今天的行动都完成了。':'已记录这一步。')
 }
 function once(i){let d=live();if(!d.ids.includes(i))d.ids.push(i);toggle(i)}
-function detail(i,fromHome=false){if(i===MOOD)return feelings();let a=action(i),d=day(today),lite=(fromHome||i===WALL)&&d.lite;
+function detail(i,fromHome=false){if(i===MOOD)return feelings();let a=action(i),d=day(today),lite=d.lite;
 modal(a[2],`<div class="row desc">${tile(a[0])}<div>${cats[a[0]][0]} · ${a[3]} 分钟<br><small>${esc(a[1])}</small></div></div>
+${actionTools(i)}${clockFace(i)}
 ${lite?'<div class="tip"><b>现在只做这一步</b><br>'+esc(a[4])+'</div>':''}
 ${lite?'<details><summary>展开日常版步骤</summary>':''}
 <ol class="steps">${a.slice(5,8).filter(Boolean).map(t=>'<li><span>'+esc(t)+'</span></li>').join('')}</ol>
 ${a[8]?'<div class="desc">'+esc(a[8])+'</div>':''}
 ${lite?'</details>':'<div class="tip"><b>轻量版 · 约 30 秒</b><br>'+esc(a[4])+'</div>'}
-${i===WALL?clockFace(d.lite?30:60):""}
+${memoButton(i)}
 ${i===6?'<p class="desc"><a href="https://lda750786-sys.github.io/tnt/" rel="noopener noreferrer" target="_blank">打开 ECHO TNT ↗</a>（需要联网）</p>':''}
 <div class="under">${d.ids.includes(i)?`<button class="btn primary wide" onclick="toggle(${i})">${ic('check')}${d.done[i]?'撤销完成':d.lite?'完成轻量版':'完成今日行动'}</button>`:`<button class="btn primary wide" onclick="once(${i})">${ic('check')}只记录今天这一次</button><button class="btn wide under" onclick="add(${i})">${ic('add')}加入日常清单</button>`}</div>`)}
-let clockId,remaining,deadline,seconds;
-function stopClock(){clearInterval(clockId);clockId=null}
-box.addEventListener('close',()=>{if(!box.open)stopClock()});
-function clockFace(n){
- seconds=n;remaining=n*1000;
- return '<div class="stand"><div class="spread"><span>靠墙计时 · '+n+' 秒</span><button class="text" onclick="resetClock()">重置</button></div><div class="spread under"><strong id="clock" role="timer">'+(n===30?'00:30':'01:00')+'</strong><button id="play" class="btn primary" onclick="playClock()">开始计时</button></div><div id="clockHint" class="sub" aria-live="polite">计时可选，站好后再开始。</div></div>'
+let timer=null,clockId=null;
+function clockText(ms){const t=Math.ceil(ms/1000);return pad(Math.floor(t/60))+':'+pad(t%60)}
+function clockFace(i){
+ const current=timer?.id===i?timer:null,seconds=current?.seconds??(day(today).lite?30:action(i)[3]*60);
+ const core=`<div class="stand" id="timerBox" data-id="${i}">
+ <div class="spread"><b>可选计时 · ${seconds>=60?seconds/60+' 分钟':'30 秒'}</b><button type="button" class="text" onclick="resetClock(${i})">重置</button></div>
+ <div class="spread under"><strong id="clock" role="timer">${clockText(current?.ms??seconds*1000)}</strong><button type="button" id="play" class="btn primary" onclick="playClock(${i})">${clockLabel(current)}</button></div>
+ <div id="clockHint" class="sub" aria-live="polite">${timerHint(current)}</div></div>`;
+ return i===WALL||i===1||current?core:'<details class="otherTime"><summary>使用倒计时 · '+clockText(seconds*1000)+'</summary>'+core+'</details>'
 }
-function showClock(){
- let t=Math.ceil(remaining/1000);$('clock').textContent=pad(Math.floor(t/60))+':'+pad(t%60)
+function clockLabel(t){return !t?'开始计时':t.end?'暂停':t.ms?'继续':'再来一次'}
+function timerHint(t){return !t?'计时可选，按自己的节奏来。':!t.ms?'时间到了。准备好再勾选完成。':t.end?'关闭详情后也会继续计时。':'已暂停，可以随时继续。'}
+function paintTimer(){
+ let node=$('timerBox'),dock=$('timerDock'),t=timer;
+ if(!t){dock.hidden=true;return}
+ if(node&&+node.dataset.id===t.id){
+  $('clock').textContent=clockText(t.ms);
+  $('play').textContent=clockLabel(t);
+  if($('clockHint').textContent!==timerHint(t))$('clockHint').textContent=timerHint(t)
+ }
+ dock.hidden=box.open;
+ $('timerName').textContent=action(t.id)[2];
+ $('timerLeft').textContent=!t.ms?'时间到':(t.end?'':'暂停 · ')+clockText(t.ms)
 }
-function resetClock(){stopClock();remaining=seconds*1000;showClock();$('play').textContent='开始计时';$('clockHint').textContent='计时可选，站好后再开始。'}
-function tick(){
- if(!box.open||!$('clock'))return stopClock();
- remaining=Math.max(0,deadline-Date.now());showClock();
- if(!remaining){stopClock();$('play').textContent='再来一次';$('clockHint').textContent='时间到了，慢慢离开墙面。点下方按钮记录。'}
+function clearTimer(){clearInterval(clockId);clockId=null;timer=null;$('timerDock').hidden=true}
+function tickClock(){
+ if(!timer)return;
+ if(!action(timer.id))return clearTimer();
+ if(timer.end){
+  timer.ms=Math.max(0,timer.end-Date.now());
+  if(!timer.ms){timer.end=0;clearInterval(clockId);clockId=null}
+ }
+ paintTimer()
 }
-function playClock(){
- if(clockId!=null){tick();stopClock();if(remaining){$('play').textContent='继续';$('clockHint').textContent='已暂停。'}return}
- if(!remaining)resetClock();deadline=Date.now()+remaining;$('play').textContent='暂停';$('clockHint').textContent='自然呼吸，保持舒服。';clockId=setInterval(tick,200)
+function resetClock(i){
+ if(timer?.id===i)clearTimer();
+ const seconds=day(today).lite?30:action(i)[3]*60;
+ $('clock').textContent=clockText(seconds*1000);$('play').textContent='开始计时';$('clockHint').textContent=timerHint(null);
+ $('timerBox').querySelector('b').textContent='可选计时 · '+(seconds===30?'30 秒':seconds/60+' 分钟')
 }
+function playClock(i){
+ if(timer?.id===i&&timer.end){tickClock();clearInterval(clockId);clockId=null;timer.end=0;paintTimer();return}
+ if(timer&&timer.id!==i&&timer.ms&&!confirm('要结束另一个行动的计时，开始这一项吗？'))return;
+ if(!timer||timer.id!==i||!timer.ms){
+  clearTimer();let seconds=day(today).lite?30:action(i)[3]*60;
+  timer={id:i,seconds,ms:seconds*1000,end:0}
+ }
+ timer.end=Date.now()+timer.ms;clockId=setInterval(tickClock,250);tickClock()
+}
+box.addEventListener('close',tickClock);
+document.addEventListener('visibilitychange',tickClock);
+const results=['很满意','还不错','想改进'];
+function titleAt(d,i){return d.labels?.[i]||[action(i)[0],action(i)[2],action(i)[4]]}
+function noteDays(i){return Object.keys(db.days).filter(s=>s<=today&&day(s).remarks?.[i]).sort().reverse()}
+function lastTry(i){
+ let s=noteDays(i).find(s=>s<today);if(!s)return '';
+ let n=day(s).remarks[i],text=n.next||n.text;if(!text)return '';
+ return '<div class="lastTry"><b>'+short(s)+(n.next?' 留给今天的提醒':' 的备注')+'</b><br>'+esc(text)+'</div>'
+}
+function brief(n){return [n.result,n.next?'下次试试 '+n.next:n.text].filter(Boolean).join(' · ')}
+function memoEntry(s,i,context='past'){
+ const d=day(s),n=d.remarks?.[i];if(!n)return '';
+ let label=titleAt(d,i)[1];
+ return `<article class="memoEntry"><div class="spread wrap"><b>${context==='log'?s:esc(label)}</b><button class="text" onclick="remark(${i},'${s}','${context}')">修改备注</button></div>
+ <div class="row wrap">${n.result?'<span class="outcome">'+esc(n.result)+'</span>':''}<small>${d.done[i]?(d.done[i]===2?'轻量完成':'已完成'):'仅备注'}</small></div>
+ ${n.text?'<p>'+esc(n.text)+'</p>':''}${n.next?'<p><strong>下次试试　</strong>'+esc(n.next)+'</p>':''}</article>`
+}
+function showDayNotes(s){return Object.keys(day(s).remarks||{}).map(i=>memoEntry(s,+i)).join('')}
+function remark(i,s=today,from='home'){
+ let d=day(s),n=d.remarks?.[i]||{},title=titleAt(d,i)[1];
+ modal('行动备注',`<div class="row desc">${tile(titleAt(d,i)[0])}<div><b>${esc(title)}</b><br><small>${fmt(s)} · ${d.done[i]?'已完成':'不打卡也能记'}</small></div></div>
+ <form onsubmit="saveRemark(event,${i},'${s}','${from}')">
+ <div class="rating row wrap" id="rating">${results.map((v,j)=>'<button type="button" class="pill '+(n.result===v?'on':'')+'" aria-pressed="'+(n.result===v)+'" onclick="pickResult('+j+')">'+v+'</button>').join('')}</div>
+ <label class="field">这次感觉怎么样？<textarea name="text" maxlength="800" rows="3" placeholder="${i===0?'比如，早上吹好很蓬松，下午右侧发根就塌了。':'哪里做得顺手？哪里还差一点？'}">${esc(n.text)}</textarea></label>
+ <label class="field">下次想试什么？<textarea name="next" maxlength="400" rows="2" placeholder="${i===0?'比如，先逆着发根吹，再顺着侧分整理。':'留一个具体的小调整，下次打开行动时提醒自己。'}">${esc(n.next)}</textarea></label>
+ <p class="sub">都可以选填。保存备注不会改变完成状态。</p><p class="danger" id="remarkError" role="alert"></p>
+ <div class="editorBar"><button type="button" class="text" onclick="returnFromNote(${i},'${s}','${from}')">取消</button><button class="btn primary">保存备注</button></div></form>
+ <div class="spread wrap under"><button class="text" onclick="noteLog(${i})">这项行动的备注 · ${noteDays(i).length}</button>
+ ${d.remarks?.[i]?'<button class="text danger" id="removeMemo">删除这条</button>':''}</div>`);
+ if(d.remarks?.[i])$('removeMemo').onclick=()=>{if(confirm('删除这条备注？完成状态保持不变。')){delete d.remarks[i];save();render();returnFromNote(i,s,from)}}
+}
+function pickResult(j){
+ [...$('rating').children].forEach((b,k)=>{let on=j===k&&!b.classList.contains('on');b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))})
+}
+function saveRemark(e,i,s,from){
+ e.preventDefault();let f=new FormData(e.target);
+ const n={result:$('rating').querySelector('.on')?.textContent||'',text:f.get('text').trim(),next:f.get('next').trim()};
+ if(!n.result&&!n.text&&!n.next)return $('remarkError').textContent='选一个感受，或写下一句话。';
+ let d=db.days[s]??=day(s);
+ (d.remarks??={})[i]=n;save();render();returnFromNote(i,s,from);
+ if(!box.open)flash('备注已保存，完成状态不变。')
+}
+function returnFromNote(i,s,from){
+ if(from==='past')return past(s);if(from==='log')return noteLog(i);if(from==='detail')return detail(i,true);closeBox()
+}
+function noteLog(i){
+ let dates=noteDays(i);
+ modal('历次备注',`<p class="desc">${esc(action(i)[2])} · ${dates.length} 条</p><button class="btn wide" onclick="remark(${i},today,'log')">${day(today).remarks?.[i]?'修改今日备注':'写今日备注'}</button>
+ ${dates.map(s=>memoEntry(s,i,'log')).join('')||'<div class="tip">记下这次的效果和下次想做的调整。每一天的尝试都能在这里回看。</div>'}`)
+}
+function actionTools(i){
+ const note=day(today).remarks?.[i];
+ return `<div class="spread wrap quickTools"><button class="text" onclick="editAction(${i},true)">编辑行动</button><button class="text" onclick="noteLog(${i})">历次备注 · ${noteDays(i).length}</button></div>${lastTry(i)}`
+}
+function memoButton(i){
+ let n=day(today).remarks?.[i];return `<button class="btn wide memoBtn" onclick="remark(${i},today,'detail')">${n?'修改今日备注':'写今日备注'}</button>${n?'<div class="lastTry">'+esc(brief(n))+'</div>':''}`
+}
+
 const words=[
  ['烦躁','焦急','受挫','不耐烦','恼火','愤愤不平'],
  ['不安','忐忑','担忧','紧张','心虚','不知所措'],
@@ -216,7 +315,7 @@ const words=[
 ];
 function feelings(){
  let d=day(today),f=d.feel||{word:'',event:'',next:''},at=Math.max(0,words.findIndex(a=>a.includes(f.word)));
- modal('情绪颗粒度练习',`<p class="desc">今天最明显的感受是什么？选一个大致的方向，再找更贴切的词。只记一个词也可以。</p>
+ modal(action(MOOD)[2],`${actionTools(MOOD)}<details class="otherTime"><summary>练习步骤 · ${action(MOOD)[3]} 分钟</summary><ol class="steps">${action(MOOD).slice(5,8).filter(Boolean).map(t=>'<li><span>'+esc(t)+'</span></li>').join('')}</ol><p class="desc">${esc(action(MOOD)[8])}</p></details>${clockFace(MOOD)}<p class="desc">今天最明显的感受是什么？选一个大致的方向，再找更贴切的词。只记一个词也可以。</p>
  <form onsubmit="logFeeling(event)" autocomplete="off">
  <div class="row wrap moods" id="groups">${words.map(([w],i)=>'<button type="button" class="pill" onclick="wordGroup('+i+')">'+w+'</button>').join('')}</div>
  <div class="row wrap moods" id="picks"></div>
@@ -227,6 +326,7 @@ function feelings(){
  <p id="wordError" class="danger" role="alert"></p>
  <button class="btn primary wide under">${f.word?'保存修改':d.ids.includes(MOOD)?'保存并完成今天的练习':'只记录今天这一次'}</button>
  </form>
+ ${memoButton(MOOD)}
  ${d.done[MOOD]?'<button class="text under" onclick="eraseFeeling()">删除今天的情绪记录并撤销打卡</button>':''}
  ${!db.plan.includes(MOOD)?'<button class="btn wide under" onclick="add(MOOD)">加入日常清单</button>':''}`)
  wordGroup(at)
@@ -245,7 +345,7 @@ function logFeeling(e){
  e.preventDefault();let word=$('feeling').value.trim();
  if(!word)return $('wordError').textContent='写一个词，或者从上面选一个。';
  let d=live();if(!d.ids.includes(MOOD))d.ids.push(MOOD);
- d.feel={word,event:$('cause').value.trim(),next:$('way').value.trim()};
+ if(timer?.id===MOOD)clearTimer();d.feel={word,event:$('cause').value.trim(),next:$('way').value.trim()};
  d.done[MOOD]=d.lite||!d.feel.event?2:1;
  save();closeBox();render();flash(writable?'已记下，可以在成长记录里回看。':'仅本次暂存，请导出备份。')
 }
@@ -264,7 +364,7 @@ function toCat(c){go(1);filter=c;render()}
 function library(){
 return `<div class="pagehead spread"><div><h1>行动库</h1><p class="sub">选 1–5 件每天做，或点「看步骤」只记一次。</p></div><button class="btn primary" onclick="customForm()">${ic('add')}自定义行动</button></div>
 <div class="filters row wrap">${['全部',...cats.map(c=>c[0])].map((t,i)=>`<button class="pill ${filter===i-1?'on':''}" onclick="toCat(${i-1})">${t}</button>`).join('')}</div>
-<div class="grid">${all().map((a,i)=>{if(filter!==-1&&filter!==a[0])return '';let has=db.plan.includes(i);return `<section class="card library"><div class="spread"><div class="row">${tile(a[0])}<small>${cats[a[0]][0]}</small></div><small>${a[3]} 分钟</small></div><h3>${esc(a[2])}</h3><p>${esc(a[1])}，${esc(a[4])}</p><div class="spread"><button class="text" onclick="detail(${i})">看步骤 ${ic('next')}</button><button class="btn" onclick="${has?'editPlan()':'add('+i+')'}">${ic(has?'check':'add')}${has?'已在清单':'加入清单'}</button></div></section>`}).join('')}</div>`}
+<div class="grid">${all().map((a,i)=>{if(filter!==-1&&filter!==a[0])return '';let has=db.plan.includes(i);return `<section class="card library"><div class="spread"><div class="row">${tile(a[0])}<small>${cats[a[0]][0]}</small></div><small>${a[3]} 分钟</small></div><h3>${esc(a[2])}</h3><p>${esc(a[1])}，${esc(a[4])}</p><div class="row wrap libtools"><button class="text" onclick="detail(${i})">看步骤</button><button class="text" onclick="editAction(${i})">编辑</button><button class="text" onclick="noteLog(${i})">备注${noteDays(i).length?' · '+noteDays(i).length:''}</button><button class="btn" onclick="${has?'editPlan()':'add('+i+')'}">${ic(has?'check':'add')}${has?'已在清单':'加入清单'}</button></div></section>`}).join('')}</div>`}
 function editPlan(){let d=day(today);modal('调整日常清单',`<p class="desc">选 1–5 件每天重复的小事。修改从今天起生效，过去的记录会保留。今天做过的动作换下后，仍会留在今天的记录里。</p>${db.plan.map((i,j)=>`<div class="row item">${tile(action(i)[0])}<span class="grow">${esc(action(i)[2])}</span>${j?ib('prev','moveUp('+j+')','向前移动'):''}${ib('x','removeItem('+i+')','移出日常清单',db.plan.length===1)}</div>`).join('')}<button class="btn wide under" onclick="go(1)">${ic('books')}从行动库添加或替换</button>`)}
 function syncPlan(){let d=live();d.ids=[...db.plan,...d.ids.filter(i=>d.done[i]&&!db.plan.includes(i))];save();render()}
 function removeItem(i){if(db.plan.length===1)return;live();db.plan=db.plan.filter(j=>i!==j);syncPlan();editPlan()}
@@ -274,32 +374,71 @@ if(db.plan.includes(i))return editPlan();
 if(db.plan.length<5)return change(i,-1);
 modal('想换下哪一项？','<div class="desc">你的清单已有五项。换入「'+esc(action(i)[2])+'」后，每天重复。已完成的记录会保留。</div>'+db.plan.map(j=>`<button class="wide item row" onclick="change(${i},${j})">${tile(action(j)[0])}<span class="grow" style="text-align:left">${esc(action(j)[2])}</span><span class="text">替换</span></button>`).join(''))}
 function change(i,j){live();if(j<0)db.plan.push(i);else db.plan[db.plan.indexOf(j)]=i;syncPlan();go(0);flash('日常清单已更新')}
-function customForm(){modal('添加自己的行动',`<form onsubmit="createAction(event)"><label class="field">方向<select name="cat">${cats.map((a,i)=>'<option value="'+i+'" '+(filter===i?'selected':'')+'>'+a[0]+'</option>').join('')}</select></label>
-<label class="field">行动名称<input name="title" required maxlength="40" placeholder="例如，练习试讲开场"></label><label class="field">什么时候做<input name="when" required maxlength="28" placeholder="例如，备课结束后"></label><label class="field">日常版步骤（每行一步，最多三步）<textarea name="steps" required rows="3" maxlength="500"></textarea></label><label class="field">忙时只做哪一步<input name="small" required maxlength="60" placeholder="例如，大声说一句开场白"></label><label class="field">预计用时　<input name="mins" type="number" value="3" required min="1" max="120"> 分钟</label><p class="danger" id="err"></p><button class="btn primary wide under">保存到行动库</button></form>`)}
-function createAction(e){e.preventDefault();let f=new FormData(e.target),v=k=>f.get(k).trim(),s=v('steps').split(/\r?\n/).filter(a=>a.trim());if(!s.length||s.length>3||!v('title')||!v('when')||!v('small'))return $('err').textContent='请填写名称、时间、轻量动作与 1–3 步做法。';db.custom.push([+v('cat'),v('when'),v('title'),+v('mins'),v('small'),s[0],s[1]||'',s[2]||'','']);save();filter=+v('cat');closeBox();render();detail(all().length-1)}
+function customForm(){editAction(-1)}
+function editAction(i,back=false){
+ const fresh=i===-1,a=fresh?[filter<0?0:filter,'','',3,'','','','','']:action(i);
+ const quick=[1,2,3,5,10].map(n=>'<button class="pill" type="button" onclick="setMinutes('+n+')">'+n+' 分</button>').join('');
+ modal(fresh?'添加自己的行动':'编辑行动',`<form onsubmit="saveAction(event,${i},${back})" id="actionForm">
+ <label class="field">行动名称<input required maxlength="80" name="title" value="${esc(a[2])}" placeholder="例如，练习试讲开场"></label>
+ <div class="minutes"><label class="spread"><b>日常时长</b><span><input id="actionMins" type="number" name="mins" value="${a[3]}" inputmode="numeric" min="1" max="120" step="1" required oninput="markMinutes()"> 分钟</span></label>
+ <div id="minutePicks" class="row wrap">${quick}</div><small>清单和倒计时会一起更新。轻量版仍为 30 秒。</small></div>
+ <label class="field">什么时候做<input required name="when" maxlength="80" value="${esc(a[1])}" placeholder="例如，备课结束后"></label>
+ <label class="field">日常步骤 · 每行一步，最多三步<textarea name="steps" rows="4" required maxlength="1500">${esc(a.slice(5,8).filter(Boolean).join('\n'))}</textarea></label>
+ <label class="field">轻量版做什么<input required name="small" maxlength="160" value="${esc(a[4])}" placeholder="忙的时候，做一件最简单的事"></label>
+ <label class="field">小提示 · 选填<textarea name="tip" maxlength="600" rows="2">${esc(a[8])}</textarea></label>
+ <label class="field">方向<select name="cat">${cats.map((c,j)=>'<option value="'+j+'" '+(a[0]===j?'selected':'')+'>'+c[0]+'</option>').join('')}</select></label>
+ ${i===MOOD?'<p class="sub">这个行动会保留情绪选词和日记功能。</p>':''}
+ <p id="err" class="danger" role="alert"></p>
+ <div class="editorBar"><button type="button" class="text" onclick="${back?'detail('+i+',true)':'closeBox()'}">取消</button><button class="btn primary" type="submit">${fresh?'保存到行动库':'保存修改'}</button></div></form>
+ ${!fresh&&db.edits?.[i]?'<button class="text under" onclick="resetAction('+i+','+back+')">恢复原始设置</button>':''}`);
+ markMinutes()
+}
+function setMinutes(n){$('actionMins').value=n;markMinutes()}
+function markMinutes(){for(let b of $('minutePicks').children){let on=parseInt(b.textContent,10)===+$('actionMins').value;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))}}
+function saveAction(e,i,back){
+ e.preventDefault();
+ let data=new FormData(e.target),v=k=>String(data.get(k)??'').trim(),steps=v('steps').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+ let a=[+v('cat'),v('when'),v('title'),+v('mins'),v('small'),steps[0],steps[1]||'',steps[2]||'',v('tip')];
+ if(!steps.length||steps.length>3||!a[1]||!a[2]||!a[4]||!Number.isInteger(a[3])||a[3]<1||a[3]>120||!cats[a[0]])return $('err').textContent='请填写名称、时间、轻量动作、1–3 步做法，时长为 1–120 的整数。';
+ if(i===-1){db.custom.push(a);save();filter=a[0];render();detail(all().length-1);return}
+ applyEdit(i,a,back)
+}
+function resetAction(i,back){
+ if(confirm('恢复这个行动最初的内容和时长？打卡和备注都会保留。'))applyEdit(i,null,back)
+}
+function applyEdit(i,a,back){
+ const old=action(i);
+ for(const d of Object.values(db.days)){
+  if((d.done[i]||d.remarks?.[i])&&!d.labels?.[i]) (d.labels??={})[i]=[old[0],old[2],old[4]]
+ }
+ if(a)(db.edits??={})[i]=a;else delete db.edits[i];
+ if(timer?.id===i&&old[3]!==action(i)[3])clearTimer();
+ if(page===1&&filter!==-1)filter=action(i)[0];
+ save();render();if(back)detail(i,true);else closeBox();flash('已更新「'+action(i)[2]+'」')
+}
 
 function moveMonth(n){let x=date(month+'-01');x.setMonth(x.getMonth()+n);month=ymd(x).slice(0,7);render()}
-function past(s){let d=day(s),ids=d.ids.filter(i=>d.done[i]);modal(fmt(s),`<p class="desc">${ids.length?'做了 '+ids.length+' 件事':'这天还没有行动记录。'}</p>${ids.map(i=>`<div class="row item">${tile(action(i)[0])}<span class="grow">${esc(d.done[i]===2?action(i)[4]:action(i)[2])}</span><small>${d.done[i]===2?'轻量':'日常'}</small></div>`).join('')}${feelingText(d)}<div class="journal">${esc(d.note)}</div>${s===today?'<button class="btn wide under" onclick="go(0)">回到今日行动</button>':''}`)}
+function past(s){let d=day(s),ids=d.ids.filter(i=>d.done[i]);modal(fmt(s),`<p class="desc">${ids.length?'做了 '+ids.length+' 件事':'这天还没有行动记录。'}</p>${ids.map(i=>`<div class="row item">${tile(titleAt(d,i)[0])}<span class="grow">${esc(titleAt(d,i)[d.done[i]===2?2:1])}</span><small>${d.done[i]===2?'轻量':'日常'}</small></div>`).join('')}${showDayNotes(s)}${feelingText(d)}<div class="journal">${esc(d.note)}</div>${s===today?'<button class="btn wide under" onclick="go(0)">回到今日行动</button>':''}`)}
 function historyView(){
-let first=month+'-01',limit=new Date(+month.slice(0,4),+month.slice(5),0).getDate(),days=Array.from({length:limit},(_,i)=>month+'-'+pad(i+1)),dates=Object.keys(db.days).filter(s=>s<=today),recent=seven(),journal=dates.filter(s=>(day(s).note.trim()||day(s).feel)).sort().reverse(),monday=shift(today,-((date(today).getDay()+6)%7)),prev=Object.keys(db.reviews).filter(s=>s<monday&&db.reviews[s]).sort().reverse(),freq=c=>recent.filter(s=>day(s).ids.some(i=>day(s).done[i]&&action(i)[0]===c)).length;
+let first=month+'-01',limit=new Date(+month.slice(0,4),+month.slice(5),0).getDate(),days=Array.from({length:limit},(_,i)=>month+'-'+pad(i+1)),dates=Object.keys(db.days).filter(s=>s<=today),recent=seven(),journal=dates.filter(s=>(day(s).note.trim()||day(s).feel||Object.keys(day(s).remarks||{}).length)).sort().reverse(),monday=shift(today,-((date(today).getDay()+6)%7)),prev=Object.keys(db.reviews).filter(s=>s<monday&&db.reviews[s]).sort().reverse(),freq=c=>recent.filter(s=>day(s).ids.some(i=>day(s).done[i]&&titleAt(day(s),i)[0]===c)).length;
 return `<div class="pagehead"><h1>成长记录</h1><p class="muted">从 ${db.start} 开始，已有 <b>${dates.filter(active).length}</b> 天为自己做了点事，累计完成 <b>${dates.reduce((a,s)=>a+count(s),0)}</b> 次行动。</p></div><div class="layout"><div class="stack"><section class="card"><div class="spread"><h2>${month.slice(0,4)} 年 ${+month.slice(5)} 月</h2><div class="row">${ib('prev','moveMonth(-1)','上个月',month<=db.start.slice(0,7))}<button class="text" onclick="go(2)">本月</button>${ib('next','moveMonth(1)','下个月',month>=today.slice(0,7))}</div></div>
-<div class="cal">${[...'一二三四五六日'].map(t=>'<small>'+t+'</small>').join('')}${'<span></span>'.repeat((date(first).getDay()+6)%7)}${days.map(s=>`<button class="${s===today?'now ':''}${active(s)?'yes ':''}${(day(s).note.trim()||day(s).feel)?'dot':''}" ${s>today||s<db.start?'disabled':''} onclick="past('${s}')" aria-label="${fmt(s)}，已做 ${count(s)} 项">${+s.slice(-2)}</button>`).join('')}</div><div class="spread sub"><span>绿色代表有行动，橙点代表有笔记或情绪记录</span><span>共 ${days.filter(active).length} 天</span></div></section>
-<section class="card"><h3>情绪与随手记</h3>${journal.length?journal.map(s=>`<div class="footline"><button class="text" onclick="past('${s}')">${s} ${ic('next')}</button>${feelingText(day(s))}<div class="journal">${esc(day(s).note)}</div></div>`).join(''):'<p class="desc under">今天穿了什么、哪一刻觉得舒服，都可以记在这里。</p><button class="text under" onclick="go(0)">回首页写一句 '+ic('arrow')+'</button>'}</section></div>
+<div class="cal">${[...'一二三四五六日'].map(t=>'<small>'+t+'</small>').join('')}${'<span></span>'.repeat((date(first).getDay()+6)%7)}${days.map(s=>`<button class="${s===today?'now ':''}${active(s)?'yes ':''}${(day(s).note.trim()||day(s).feel||Object.keys(day(s).remarks||{}).length)?'dot':''}" ${s>today||s<db.start?'disabled':''} onclick="past('${s}')" aria-label="${fmt(s)}，已做 ${count(s)} 项">${+s.slice(-2)}</button>`).join('')}</div><div class="spread sub"><span>绿色代表有行动，橙点代表有记录</span><span>共 ${days.filter(active).length} 天</span></div></section>
+<section class="card"><h3>行动备注与日记</h3>${journal.length?journal.map(s=>`<div class="footline"><button class="text" onclick="past('${s}')">${s} ${ic('next')}</button>${showDayNotes(s)}${feelingText(day(s))}<div class="journal">${esc(day(s).note)}</div></div>`).join(''):'<p class="desc under">今天穿了什么、哪一刻觉得舒服，都可以记在这里。</p><button class="text under" onclick="go(0)">回首页写一句 '+ic('arrow')+'</button>'}</section></div>
 <div class="stack"><section class="card"><h3>这周的回顾</h3><p class="desc under">${short(monday)} — ${short(shift(monday,6))}</p><p class="desc">哪件事最容易坚持？下周想把哪一步变得更简单？</p><textarea rows="4" maxlength="1800" aria-label="这周的回顾" class="under" placeholder="我想保留……&#10;我准备把……改成……" oninput="review('${monday}',this.value)">${esc(db.reviews[monday])}</textarea><div class="spread under"><small id="reviewStatus">${writable?'自动保存':'仅本次暂存'}</small><button class="text" onclick="editPlan()">调整清单 ${ic('arrow')}</button></div>${prev.length?'<details class="footline"><summary>以前的回顾</summary>'+prev.map(s=>'<p class="sub under">'+s+' 那周</p><div class="journal">'+esc(db.reviews[s])+'</div>').join('')+'</details>':''}</section>
 <section class="card"><h3>最近 7 天的行动</h3>${cats.map((a,c)=>freq(c)?`<div class="row item">${tile(c)}<span class="grow">${a[0]}</span><b>${freq(c)} 天</b></div>`:'').join('')||'<p class="desc under">从最容易的一件开始，做过的方向会显示在这里。</p>'}</section></div></div>`}
 function review(s,v){db.reviews[s]=v;save();$('reviewStatus').textContent=writable?'已保存到本机':'仅本次暂存'}
-function settings(){modal('设置与备份',`<div class="row desc"><button class="text" onclick="cloudPanel()">手机与电脑同步 · ${esc(cloudState)}</button></div><div class="footline"><label class="spread"><b>近 7 天的行动目标</b><select style="width:92px" onchange="db.goal=+this.value;save();render()">${Array.from({length:7},(_,i)=>'<option value="'+(i+1)+'" '+(db.goal===i+1?'selected':'')+'>'+(i+1)+' 天</option>').join('')}</select></label><p class="desc">一天做任意一项就算一天，轻量版也算。中断后从今天接着做，之前的记录都会保留。</p></div><div class="footline"><h3>我的数据</h3><p class="desc">默认保存在当前浏览器。开启同步后，清单、打卡、情绪日记和回顾会加密写入私有仓库，旧版本会留在提交历史。桌面离线版可以先导出，再在这里导入。备份是明文文件，请妥善保存。</p><div class="row"><button class="btn primary grow" onclick="backup()">导出备份</button><button class="btn grow" onclick="$('upload').click()">导入备份</button></div><p id="importError" class="danger"></p></div>
+function settings(){modal('设置与备份',`<div class="row desc"><button class="text" onclick="cloudPanel()">手机与电脑同步 · ${esc(cloudState)}</button></div><div class="footline"><label class="spread"><b>近 7 天的行动目标</b><select style="width:92px" onchange="db.goal=+this.value;save();render()">${Array.from({length:7},(_,i)=>'<option value="'+(i+1)+'" '+(db.goal===i+1?'selected':'')+'>'+(i+1)+' 天</option>').join('')}</select></label><p class="desc">一天做任意一项就算一天，轻量版也算。中断后从今天接着做，之前的记录都会保留。</p></div><div class="footline"><h3>我的数据</h3><p class="desc">默认保存在当前浏览器。开启同步后，行动设置、打卡、备注、情绪日记和回顾会加密写入私有仓库，旧版本会留在提交历史。桌面离线版可以先导出，再在这里导入。备份是明文文件，请妥善保存。</p><div class="row"><button class="btn primary grow" onclick="backup()">导出备份</button><button class="btn grow" onclick="$('upload').click()">导入备份</button></div><p id="importError" class="danger"></p></div>
 <details class="footline"><summary>关于体态和护理</summary><p class="desc">动作以舒适为准。身体不适时先停止，按医生建议就诊。</p><p class="sub"><a target="_blank" rel="noreferrer" href="https://www.cuh.nhs.uk/patient-information/seating-and-ergonomics/">剑桥大学医院 · 桌椅与坐姿</a>　<a target="_blank" rel="noreferrer" href="https://www.aad.org/public/everyday-care/skin-care-basics/care/face-washing-101">美国皮肤科学会 · 洗脸</a></p></details>`)}
 function backup(){let a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.href=url;a.download='成长记录-'+today+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)}
 let pending;
 $('upload').onchange=async e=>{let f=e.target.files[0];if(!f)return;e.target.value='';try{if(f.size>12e6)throw Error();let x=upgrade(JSON.parse(await f.text()));if(!valid(x)||x.start>today)throw Error();pending=x;modal('确认恢复备份',`<p class="desc">这份备份始于 ${x.start}，有 ${Object.values(x.days).filter(d=>Object.keys(d.done).length).length} 天行动记录。恢复后将替换本机记录。如果已连接，还会同步这次修改。</p><button class="text" onclick="backup()">先导出当前记录</button><div class="row under"><button class="btn grow" onclick="pending=null;settings()">取消</button><button class="btn primary grow" onclick="restore()">确认覆盖并恢复</button></div>`)}catch{modal('没有导入','<p class="desc">请使用本系统导出的有效 JSON 备份。当前记录未改变。</p>')}}
-function restore(){if(!pending)return;db=pending;pending=null;writable=true;$('alert').textContent='';save();go(0);flash(writable?'备份已恢复':'已载入，当前浏览器无法保存')}
+function restore(){if(!pending)return;clearTimer();db=pending;pending=null;writable=true;$('alert').textContent='';save();go(0);flash(writable?'备份已恢复':'已载入，当前浏览器无法保存')}
 function rollover(){let t=ymd(new Date());if(t===today)return;if(box.open||['INPUT','TEXTAREA'].includes(document.activeElement.tagName))return;today=t;month=t.slice(0,7);render()}
 window.addEventListener('focus',rollover);setInterval(rollover,15000);
 window.addEventListener('storage',e=>{if(e.key===KEY&&e.newValue)try{let x=upgrade(JSON.parse(e.newValue));if(valid(x)){db=x;if(!box.open&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName))render()}}catch{}});
 
 // Cloud sync. Browser-only credentials. Only connect to the owner's private repo.
-const json=JSON.stringify,copy=x=>JSON.parse(json(x)),blank=copy(db),same=(a,b)=>json(a)===json(b);
+const json=JSON.stringify,copy=x=>JSON.parse(json(x)),blank={v:2,start:today,plan:[0,1,WALL,2,MOOD],goal:4,days:{},custom:[],reviews:{},focus:0},same=(a,b)=>json(a)===json(b);
 const masterKey='slow.growth.web.v3',ancestorKey=masterKey+'.common';
 const encoder=new TextEncoder(),decoder=new TextDecoder();
 function b64(a){let out='';a=new Uint8Array(a);for(let i=0;i<a.length;i+=8192)out+=String.fromCharCode(...a.subarray(i,i+8192));return btoa(out)}
@@ -394,7 +533,7 @@ function mergeState(ancestor,mine,theirs,force=''){
   problems.push(where);return force==='remote'?right:left
  }
  let result={start,v:2};
- for(let k of ['plan','goal','custom','focus','days','reviews'])result[k]=join(baseData[k],mine[k],theirs[k],k);
+ for(let k of ['plan','goal','custom','focus','days','reviews','edits'])result[k]=join(baseData[k],mine[k],theirs[k],k);
  if(problems.includes('custom')||!valid(result))return {problems:['全部记录（清单结构不同）'],result:force==='remote'?theirs:mine};
  return {problems,result:copy(result)}
 }
@@ -443,7 +582,7 @@ async function sync(force='',seenSha){
 }
 function showConflict(){
  if(!conflict)return;
- let fields=conflict.problems.map(s=>s.replace('days.','').replace('reviews.','每周回顾 ').replace('.note',' 随手记').replace('.feel',' 情绪').replace('.done.',' 行动编号 ')).slice(0,4).join('、');
+ let fields=conflict.problems.map(s=>s.replace('days.','').replace('reviews.','每周回顾 ').replace('.note',' 随手记').replace('.feel',' 情绪').replace('.done.',' 行动编号 ').replace('.remarks.',' 备注编号 ').replace('edits.','行动设置编号 ')).slice(0,4).join('、');
  modal('两边都有改动','<p class="desc">冲突位置　'+esc(fields)+'</p><p class="desc">选择要保留的一边。没有冲突的记录会自动合并。若清单结构不同，选择将应用于整份记录。</p><button class="text" onclick="backup()">先导出本机备份</button><div class="row wrap under"><button class="btn grow" onclick="resolveChoice(1)">保留本机</button><button class="btn primary grow" onclick="resolveChoice(2)">保留云端</button></div>')
 }
 function resolveChoice(i){let seen=conflict.sha;conflict=null;closeBox();sync(i===1?'mine':'remote',seen)}
